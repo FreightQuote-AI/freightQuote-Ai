@@ -10,6 +10,7 @@ export interface User {
   preferred_currency?: string;
   role: UserRole;
   is_active: boolean;
+  welcome_completed: boolean;
   created_at: string;
   updated_at: string;
 }
@@ -47,6 +48,7 @@ export interface RouteStop {
   longitude?: number | null;
   is_verified: boolean;
   source: string;
+  details?: Record<string, unknown> | null;
 }
 
 export interface RouteCandidate {
@@ -73,6 +75,16 @@ export interface RouteCandidate {
   estimated_total_usd: number;
   origin_coords?: [number, number] | null;
   destination_coords?: [number, number] | null;
+  origin_coordinate_source?: string | null;
+  destination_coordinate_source?: string | null;
+  origin_coordinate_status?: string | null;
+  destination_coordinate_status?: string | null;
+  snapshot_created_at?: string | null;
+  geography_resolved_for_display?: boolean;
+  sailing_geometry?: [number, number][] | null;
+  geometry_source?: string | null;
+  estimated_geometry?: [number, number][] | null;
+  estimated_geometry_source?: string | null;
   stops?: RouteStop[];
   has_verified_intermediate_stops?: boolean;
   geometry_status?: string;
@@ -119,9 +131,13 @@ export interface Quotation {
   shipment_id: string;
   customer_id: string;
   status: string;
+  accepted_at?: string | null;
+  decision_at?: string | null;
+  rejection_reason?: string | null;
   selected_route_id: string;
   strategy_used: string;
   origin?: string | null;
+  origin_country?: string | null;
   destination?: string | null;
   distance_nm?: number | null;
   transshipments?: number | null;
@@ -129,6 +145,10 @@ export interface Quotation {
   container_type?: string | null;
   container_quantity: number;
   cargo_weight_kg?: number | null;
+  cargo_type?: string | null;
+  cargo_description?: string | null;
+  country_of_origin?: string | null;
+  destination_country?: string | null;
   weight_validation_status?: string | null;
   estimated_total_usd: number;
   transit_days: number;
@@ -145,6 +165,11 @@ export interface Quotation {
   valid_until?: string | null;
   created_at: string;
   is_snapshot_locked?: boolean;
+  route_snapshot?: RouteCandidate | null;
+  shipment_snapshot_available?: boolean;
+  weather_status?: string;
+  weather_snapshot?: Record<string, unknown> | null;
+  pricing_provenance?: string | null;
   routes?: QuotationRoute[];
 }
 
@@ -188,6 +213,10 @@ export interface AdminQuotationBreakdown {
   valid_until?: string | null;
   created_at: string;
   is_snapshot_locked: boolean;
+  route_snapshot?: RouteCandidate | null;
+  shipment_snapshot_available?: boolean;
+  weather_status?: string;
+  weather_snapshot?: Record<string, unknown> | null;
 }
 
 export interface PricingRecordItem {

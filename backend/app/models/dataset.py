@@ -1,7 +1,7 @@
 import uuid
 from enum import Enum
 from datetime import datetime, timezone
-from sqlalchemy import Column, String, Integer, Float, DateTime, ForeignKey, Index, Boolean
+from sqlalchemy import Column, String, Integer, Float, DateTime, ForeignKey, Index, Boolean, JSON
 from sqlalchemy.orm import relationship
 from app.database.base import Base
 
@@ -65,5 +65,6 @@ class DatasetRouteStop(Base):
     longitude = Column(Float, nullable=True)
     is_verified = Column(Boolean, nullable=False, default=True)
     source = Column(String(64), nullable=False, default="verified_port_catalog")
+    details = Column(JSON, nullable=True)
 
     route = relationship("DatasetRoute", back_populates="stops")

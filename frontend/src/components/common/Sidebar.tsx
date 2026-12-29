@@ -14,6 +14,12 @@ import {
   Ship,
   Anchor,
   Sliders,
+  CloudSun,
+  Bot,
+  ShieldCheck,
+  ClipboardCheck,
+  BookOpenCheck,
+  Bell,
 } from 'lucide-react';
 
 export const Sidebar: React.FC = () => {
@@ -25,17 +31,28 @@ export const Sidebar: React.FC = () => {
     { to: '/customer/route-agent', label: 'Route Intelligence Desk', icon: Compass },
     { to: '/customer/shipments', label: 'My Shipments', icon: Boxes },
     { to: '/customer/quotations', label: 'Freight Quotations', icon: FileText },
+    { to: '/customer/weather', label: 'Weather Intelligence', icon: CloudSun },
+    { to: '/customer/customs', label: 'Customs Documents', icon: ShieldCheck },
+    { to: '/customer/notifications', label: 'Notifications', icon: Bell },
+    { to: '/customer/assistant', label: 'FreightQuote AI', icon: Bot },
     { to: '/customer/profile', label: 'Shipper Profile', icon: UserCheck },
   ];
 
   const adminLinks = [
     { to: '/admin/dashboard', label: 'Operations Deck', icon: LayoutDashboard },
     { to: '/admin/customers', label: 'Shippers Directory', icon: Users },
+    { to: '/admin/weather', label: 'Weather Monitoring', icon: CloudSun },
     { to: '/admin/datasets', label: 'Route Datasets', icon: Database },
     { to: '/admin/pricing', label: 'Pricing & Margins', icon: Sliders },
     { to: '/admin/shipments', label: 'All Cargo Demands', icon: Boxes },
     { to: '/admin/quotations', label: 'Brokerage Quotations', icon: FileText },
     { to: '/admin/audit-logs', label: 'Compliance Audit', icon: History },
+    { to: '/admin/notifications', label: 'Notifications', icon: Bell },
+    { to: '/admin/assistant', label: 'FreightQuote AI Assistant', icon: Bot },
+    { to: '/admin/customs', label: 'Customs Dashboard', icon: ShieldCheck },
+    { to: '/admin/customs/documents', label: 'Document Review', icon: ClipboardCheck },
+    { to: '/admin/customs/hs-codes', label: 'HS Code Catalog', icon: BookOpenCheck },
+    { to: '/admin/customs/rules', label: 'Customs Rules', icon: Sliders },
   ];
 
   const links = isAdmin ? adminLinks : customerLinks;

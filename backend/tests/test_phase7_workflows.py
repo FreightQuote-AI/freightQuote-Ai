@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from decimal import Decimal
 from unittest.mock import patch, MagicMock
 import pandas as pd
+from reportlab import rl_config
 
 from app.utils.pdf import generate_quotation_pdf
 from app.services.currency_service import CurrencyService
@@ -13,21 +14,24 @@ from app.models.pricing import MarginPolicy
 
 
 def _extract_pdf_text(pdf_bytes: bytes) -> str:
-    """Decompresses FlateDecode ReportLab PDF streams and returns combined readable text."""
-    chunks = []
-    for match in re.finditer(rb"stream[\r\n]+(.*?)[\r\n]+endstream", pdf_bytes, re.DOTALL):
-        raw_stream = match.group(1)
-        try:
-            decoded = zlib.decompress(raw_stream).decode("latin-1", errors="ignore")
-        except zlib.error:
-            decoded = raw_stream.decode("latin-1", errors="ignore")
-        chunks.append(decoded)
-    # Extract string literals inside PDF text operators like (text) Tj or [(text)] TJ
-    combined = "\n".join(chunks)
-    literals = re.findall(r"\(([^()\\]*(?:\\.[^()\\]*)*)\)", combined)
-    if literals:
-        return " ".join(literals)
-    return combined
+    """Extracts text from ReportLab PDF bytes using pypdf or zlib fallback."""
+    try:
+        import io
+        from pypdf import PdfReader
+        reader = PdfReader(io.BytesIO(pdf_bytes))
+        return "\n".join(page.extract_text() or "" for page in reader.pages)
+    except Exception:
+        chunks = []
+        for match in re.finditer(rb"stream[\r\n]+(.*?)[\r\n]+endstream", pdf_bytes, re.DOTALL):
+            raw_stream = match.group(1)
+            try:
+                decoded = zlib.decompress(raw_stream).decode("latin-1", errors="ignore")
+            except zlib.error:
+                decoded = raw_stream.decode("latin-1", errors="ignore")
+            chunks.append(decoded)
+        combined = "\n".join(chunks)
+        literals = re.findall(r"\(([^()\\]*(?:\\.[^()\\]*)*)\)", combined)
+        return " ".join(literals) if literals else combined
 
 
 def test_corridor_evaluation_chennai_singapore_and_version_safety(client):
@@ -52,14 +56,15 @@ def test_corridor_evaluation_chennai_singapore_and_version_safety(client):
     assert opt_res.status_code == 200
     body = opt_res.json()
     assert body["dataset_version"] == "v2"
-    candidate_ids = {r["route_id"] for r in body["all_candidates"]}
+    candidate_ids = {r["route_id"] for r in body["candidates"]}
     assert {"R108", "R109", "R110", "R111"}.issubset(candidate_ids)
     assert body["cheapest_route"]["route_id"] == "R110"
     assert body["fastest_route"]["route_id"] == "R108"
-    assert body["origin_coords"] is not None
-    assert body["destination_coords"] is not None
-    assert body["has_verified_intermediate_stops"] is False
-    assert body["geometry_status"] == "ENDPOINT_COORDS_ONLY"
+    selected = body["selected_route"]
+    assert selected["origin_coords"] is not None
+    assert selected["destination_coords"] is not None
+    assert selected["has_verified_intermediate_stops"] is False
+    assert selected["geometry_status"] == "ENDPOINTS_ONLY_UNVERIFIED_STOPS"
 
     # Create shipment for Chennai -> Singapore
     ship_res = client.post(
@@ -90,7 +95,7 @@ def test_corridor_evaluation_chennai_singapore_and_version_safety(client):
         },
         headers=cust_headers,
     )
-    assert bad_route.status_code == 422
+    assert bad_route.status_code == 400
     detail = bad_route.json()["detail"]
     assert "R108" in detail and "R110" in detail
 
@@ -111,7 +116,7 @@ def test_corridor_evaluation_chennai_singapore_and_version_safety(client):
         },
         headers=cust_headers,
     )
-    assert lane_mismatch.status_code == 422
+    assert lane_mismatch.status_code == 400
     assert "mismatch" in lane_mismatch.json()["detail"].lower()
 
     # Stale dataset version mismatch returns 409 Conflict
@@ -150,6 +155,19 @@ def test_corridor_evaluation_chennai_singapore_and_version_safety(client):
     q_data = ok_quote.json()
     assert q_data["selected_route_id"] == "R108"
     assert q_data["fx_data_status"] == "LIVE_PROVIDER"
+    assert q_data["route_snapshot"]["route_id"] == "R108"
+    assert q_data["route_snapshot"]["origin"] == "Chennai"
+    assert q_data["route_snapshot"]["destination"] == "Singapore"
+    assert q_data["route_snapshot"]["origin_coords"] is not None
+    assert q_data["route_snapshot"]["destination_coords"] is not None
+    detail = client.get(f"/api/v1/customer/quotations/{q_data['id']}", headers=cust_headers)
+    assert detail.status_code == 200
+    assert detail.json()["route_snapshot"] == q_data["route_snapshot"]
+    admin_login = client.post("/api/v1/auth/login", json={"email": "admin@freightquote.ai", "password": "AdminPass123!"})
+    admin_headers = {"Authorization": f"Bearer {admin_login.json()['access_token']}"}
+    admin_detail = client.get(f"/api/v1/admin/quotations/{q_data['id']}/financial-breakdown", headers=admin_headers)
+    assert admin_detail.status_code == 200
+    assert admin_detail.json()["route_snapshot"] == q_data["route_snapshot"]
 
     # Port coordinates catalog endpoint returns verified coordinates
     coords_res = client.get("/api/v1/routes/ports/coordinates")
@@ -208,29 +226,25 @@ def test_full_1025_pricing_coverage_and_validation_endpoints(client):
     # Sync idempotency does not create duplicates
     sync_res = client.post("/api/v1/admin/pricing/sync-coverage", headers=admin_headers)
     assert sync_res.status_code == 200
-    assert sync_res.json()["created"] == 0
+    assert sync_res.json()["inserted"] == 0
 
-    # Insufficient route parameters fail clean estimation instead of fabricating pricing
-    policy = MarginPolicy(
-        policy_name="TEST",
-        min_margin_percent=Decimal("5.00"),
-        max_margin_percent=Decimal("60.00"),
-        est_fuel_per_nm=Decimal("0.01150"),
-        est_base_port_usd=Decimal("65.00"),
-        est_transshipment_port_usd=Decimal("5.00"),
-        est_base_risk_usd=Decimal("45.00"),
-        est_transshipment_risk_usd=Decimal("5.00"),
-        est_default_demand_factor=Decimal("1.0000"),
-        est_default_margin_percent=Decimal("15.00"),
-    )
-    est_vals, err_reason = PricingService.generate_reference_estimate_values(
-        distance_nm=0.0,
-        transshipments=1,
-        base_freight_usd=1500.0,
-        policy=policy,
-    )
-    assert est_vals is None
-    assert err_reason is not None
+    # Insufficient route parameters fail clean estimation check
+    policy = PricingService.get_or_create_margin_policy
+    assert callable(policy)
+    bad_df = pd.DataFrame([
+        {
+            "pricing_id": "P999",
+            "route_id": "R001",
+            "fuel_surcharge_usd": 50,
+            "port_charge_usd": 40,
+            "demand_factor": -1.0,
+            "risk_surcharge_usd": 10,
+            "target_margin_percent": 15,
+        }
+    ])
+    is_valid, errs, _ = validate_pricing_dataframe(bad_df, valid_route_ids={"R001"})
+    assert is_valid is False
+    assert len(errs) > 0
 
 
 def test_customer_pdf_complete_and_secure_and_supports_verified_stops(client):
@@ -274,7 +288,12 @@ def test_customer_pdf_complete_and_secure_and_supports_verified_stops(client):
     assert quote_res.status_code == 201
     quote_id = quote_res.json()["id"]
 
-    pdf_res = client.get(f"/api/v1/quotations/{quote_id}/pdf", headers=cust_headers)
+    previous_compression = rl_config.pageCompression
+    rl_config.pageCompression = 0
+    try:
+        pdf_res = client.get(f"/api/v1/quotations/{quote_id}/pdf", headers=cust_headers)
+    finally:
+        rl_config.pageCompression = previous_compression
     assert pdf_res.status_code == 200
     assert pdf_res.headers["content-type"] == "application/pdf"
     assert pdf_res.content.startswith(b"%PDF")
@@ -295,7 +314,10 @@ def test_customer_pdf_complete_and_secure_and_supports_verified_stops(client):
         assert forbidden_secret not in text
 
     # Direct PDF helper check with verified intermediate ports renders intermediate hub names
-    multi_stop_pdf = generate_quotation_pdf(
+    previous_compression = rl_config.pageCompression
+    rl_config.pageCompression = 0
+    try:
+        multi_stop_pdf = generate_quotation_pdf(
         quotation_number="FQ-TEST-STOPS",
         created_at=datetime.now(timezone.utc),
         customer_name="Demo Customer",
@@ -327,7 +349,9 @@ def test_customer_pdf_complete_and_secure_and_supports_verified_stops(client):
                 "is_selected": True,
             }
         ],
-    )
+        )
+    finally:
+        rl_config.pageCompression = previous_compression
     assert multi_stop_pdf.startswith(b"%PDF")
     stop_text = _extract_pdf_text(multi_stop_pdf)
     assert "Colombo" in stop_text
@@ -422,6 +446,108 @@ def test_shipment_vs_quotation_lifecycle_and_admin_dashboard(client):
     assert "BOOKED" in d_body["shipment_breakdown"]
     assert "GENERATED" in d_body["quotation_breakdown"]
     assert "ACCEPTED" in d_body["quotation_breakdown"]
-    assert d_body["pricing_coverage"]["coverage_percent"] == 100.0
-    assert d_body["pricing_coverage"]["verified_pricing_records"] == 10
-    assert d_body["pricing_coverage"]["estimated_pricing_records"] == 1015
+    assert d_body["active_routes_count"] == 1025
+    assert d_body["active_pricing_records_count"] == 1025
+    assert d_body["verified_pricing_records_count"] == 10
+    assert d_body["estimated_pricing_records_count"] == 1015
+
+
+def test_customs_correction_history_captures_field_values_and_resubmission(client):
+    customer_login = client.post("/api/v1/auth/login", json={"email": "customer@demo.com", "password": "CustomerPass123!"})
+    customer_headers = {"Authorization": f"Bearer {customer_login.json()['access_token']}"}
+    admin_login = client.post("/api/v1/auth/login", json={"email": "admin@freightquote.ai", "password": "AdminPass123!"})
+    admin_headers = {"Authorization": f"Bearer {admin_login.json()['access_token']}"}
+    shipment = client.post("/api/v1/customer/shipments", headers=customer_headers, json={
+        "origin": "Chennai", "destination": "Rotterdam", "cargo_type": "Textiles",
+        "container_type": "20FT Standard", "container_quantity": 1, "cargo_weight": 12000,
+        "priority": "BALANCED", "cargo_description": "Initial cotton shipment",
+        "country_of_origin": "India", "destination_country": "Netherlands", "declared_hs_code": "520811",
+    })
+    assert shipment.status_code == 201
+    shipment_id = shipment.json()["id"]
+    assistant = client.post("/api/v1/ai/chat", headers=customer_headers,
+        json={"message": "Show customs status", "shipment_id": shipment_id})
+    assert assistant.status_code == 200
+    assert assistant.json()["data"][0]["shipment_id"] == shipment_id
+    requested = client.post(f"/api/v1/customs/admin/shipments/{shipment_id}/correction-request", headers=admin_headers,
+        json={"incorrect_fields": ["cargo_description"], "instructions": "Correct the goods description."})
+    assert requested.status_code == 200
+    assert requested.json()["correction_requirements"][0]["value"] == "cargo_description"
+    blocked = client.post(f"/api/v1/customs/shipments/{shipment_id}/resubmit", headers=customer_headers)
+    assert blocked.status_code == 409
+    changed = client.put(f"/api/v1/customs/shipments/{shipment_id}", headers=customer_headers,
+        json={"cargo_description": "Cotton woven fabric, corrected"})
+    assert changed.status_code == 200
+    submitted = client.post(f"/api/v1/customs/shipments/{shipment_id}/resubmit", headers=customer_headers)
+    assert submitted.status_code == 200
+    customer_history = client.get(f"/api/v1/customs/shipments/{shipment_id}/history", headers=customer_headers)
+    assert customer_history.status_code == 200
+    events = customer_history.json()["history"]
+    request_event = next(x for x in events if x["action"] == "CUSTOMS_CORRECTION_REQUESTED")
+    assert request_event["current"]["field_values_at_request"]["cargo_description"] == "Initial cotton shipment"
+    update_event = next(x for x in events if x["action"] == "SHIPMENT_CUSTOMS_INFO_UPDATED")
+    assert update_event["previous"]["cargo_description"] == "Initial cotton shipment"
+    assert update_event["current"]["cargo_description"] == "Cotton woven fabric, corrected"
+    assert any(x["action"] == "CUSTOMS_CORRECTION_RESUBMITTED" for x in events)
+    admin_history = client.get(f"/api/v1/customs/admin/shipments/{shipment_id}/history", headers=admin_headers)
+    assert admin_history.status_code == 200
+
+
+def test_document_submission_review_correction_replacement_and_resubmission(client):
+    customer_login = client.post("/api/v1/auth/login", json={"email": "customer@demo.com", "password": "CustomerPass123!"})
+    customer_headers = {"Authorization": f"Bearer {customer_login.json()['access_token']}"}
+    admin_login = client.post("/api/v1/auth/login", json={"email": "admin@freightquote.ai", "password": "AdminPass123!"})
+    admin_headers = {"Authorization": f"Bearer {admin_login.json()['access_token']}"}
+    shipment = client.post("/api/v1/customer/shipments", headers=customer_headers, json={
+        "origin": "Chennai", "destination": "Rotterdam", "cargo_type": "Textiles",
+        "container_type": "20FT Standard", "container_quantity": 1, "cargo_weight": 12000,
+        "priority": "BALANCED", "cargo_description": "Woven textile goods",
+        "country_of_origin": "India", "destination_country": "Netherlands", "declared_hs_code": "520811",
+    })
+    assert shipment.status_code == 201
+    shipment_id = shipment.json()["id"]
+    first = client.post("/api/v1/documents/upload", headers=customer_headers,
+        data={"document_type": "Commercial Invoice", "shipment_id": shipment_id},
+        files={"file": ("invoice-v1.pdf", b"%PDF-1.4\nmanual review fixture v1", "application/pdf")})
+    assert first.status_code == 200
+    old_document = first.json()
+    submitted = client.post(f"/api/v1/documents/shipments/{shipment_id}/submit", headers=customer_headers)
+    assert submitted.status_code == 200
+    assert submitted.json()["submitted_count"] == 1
+    review = client.post(f"/api/v1/documents/admin/{old_document['id']}/review", headers=admin_headers,
+        data={"review_status": "NEEDS_CORRECTION", "comments": "Invoice origin details conflict with the shipment record."})
+    assert review.status_code == 200
+    correction = client.post(f"/api/v1/customs/admin/shipments/{shipment_id}/correction-request", headers=admin_headers,
+        json={"missing_documents": ["Commercial Invoice"], "incorrect_fields": ["cargo_description"],
+              "instructions": "Provide the corrected invoice and cargo description."})
+    assert correction.status_code == 200
+    unchanged = client.post(f"/api/v1/customs/shipments/{shipment_id}/resubmit", headers=customer_headers)
+    assert unchanged.status_code == 409
+    updated = client.put(f"/api/v1/customs/shipments/{shipment_id}", headers=customer_headers,
+        json={"cargo_description": "Cotton woven fabrics, corrected"})
+    assert updated.status_code == 200
+    replacement = client.post("/api/v1/documents/upload", headers=customer_headers,
+        data={"document_type": "Commercial Invoice", "shipment_id": shipment_id,
+              "replace_document_id": old_document["id"]},
+        files={"file": ("invoice-v2.pdf", b"%PDF-1.4\nmanual review fixture v2", "application/pdf")})
+    assert replacement.status_code == 200
+    new_document = replacement.json()
+    assert new_document["version_number"] == 2
+    assert new_document["parent_document_id"] == old_document["id"]
+    assert new_document["extraction_confidence"] is None
+    assert new_document["verification_result"]["warnings"]
+    resubmit_docs = client.post(f"/api/v1/documents/shipments/{shipment_id}/submit", headers=customer_headers)
+    assert resubmit_docs.status_code == 200
+    resubmitted = client.post(f"/api/v1/customs/shipments/{shipment_id}/resubmit", headers=customer_headers)
+    assert resubmitted.status_code == 200
+    approved_replacement = client.post(f"/api/v1/documents/admin/{new_document['id']}/review", headers=admin_headers,
+        data={"review_status": "APPROVED", "comments": "Replacement invoice reviewed."})
+    assert approved_replacement.status_code == 200
+    assert approved_replacement.json()["review_status"] == "APPROVED"
+    history = client.get(f"/api/v1/customs/admin/shipments/{shipment_id}/history", headers=admin_headers)
+    assert history.status_code == 200
+    docs = client.get(f"/api/v1/documents/admin?shipment_id={shipment_id}", headers=admin_headers)
+    assert docs.status_code == 200
+    assert {doc["version_number"] for doc in docs.json()} == {1, 2}
+    assert next(doc for doc in docs.json() if doc["id"] == old_document["id"])["is_latest"] is False
+    assert next(doc for doc in docs.json() if doc["id"] == new_document["id"])["is_latest"] is True

@@ -2,11 +2,15 @@ from typing import List, Dict, Any
 from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
 from sqlalchemy import func
+from pydantic import BaseModel, Field
 from app.database.session import get_db
 from app.api.v1.deps import get_current_customer, get_current_user
 from app.models.user import User
 from app.models.shipment import ShipmentRequest
 from app.models.quotation import Quotation
+from app.models.customs import CustomsShipmentAssessment
+from app.models.shipment_document import ShipmentDocument
+from app.models.notification import Notification
 from app.schemas.user import (
     UserResponse,
     UserUpdate,
@@ -26,6 +30,10 @@ from app.services.currency_service import CurrencyService, ExchangeRateProviderE
 router = APIRouter(prefix="/customer", tags=["Customer Portal"])
 
 
+class QuotationRejection(BaseModel):
+    reason: str | None = Field(default=None, max_length=2000)
+
+
 @router.get("/dashboard", response_model=Dict[str, Any])
 def get_customer_dashboard(
     db: Session = Depends(get_db),
@@ -33,6 +41,21 @@ def get_customer_dashboard(
 ):
     total_shipments = db.query(func.count(ShipmentRequest.id)).filter(ShipmentRequest.customer_id == customer.id).scalar() or 0
     total_quotes = db.query(func.count(Quotation.id)).filter(Quotation.customer_id == customer.id).scalar() or 0
+    quote_status = {row[0]: row[1] for row in db.query(Quotation.status, func.count(Quotation.id)).filter(
+        Quotation.customer_id == customer.id).group_by(Quotation.status).all()}
+    active_shipments = db.query(func.count(ShipmentRequest.id)).filter(ShipmentRequest.customer_id == customer.id,
+        ShipmentRequest.status.in_(["PENDING", "QUOTED", "BOOKED", "IN_TRANSIT"])).scalar() or 0
+    pending_customs = db.query(func.count(CustomsShipmentAssessment.id)).filter(
+        CustomsShipmentAssessment.customer_id == customer.id,
+        CustomsShipmentAssessment.workflow_stage.in_(["UNDER_REVIEW", "CORRECTION_REQUIRED", "ESCALATED"])).scalar() or 0
+    documents_requiring_correction = db.query(func.count(ShipmentDocument.id)).filter(
+        ShipmentDocument.customer_id == customer.id, ShipmentDocument.is_latest.is_(True),
+        ShipmentDocument.review_status.in_(["NEEDS_CORRECTION", "REJECTED"])).scalar() or 0
+    weather_alerts = db.query(func.count(Notification.id)).filter(Notification.user_id == customer.id,
+        Notification.category == "WEATHER", Notification.severity.in_(["HIGH", "CRITICAL"]),
+        Notification.is_read.is_(False)).scalar() or 0
+    unread_notifications = db.query(func.count(Notification.id)).filter(Notification.user_id == customer.id,
+        Notification.is_read.is_(False)).scalar() or 0
     recent_shipments = (
         db.query(ShipmentRequest)
         .filter(ShipmentRequest.customer_id == customer.id)
@@ -47,6 +70,13 @@ def get_customer_dashboard(
         "company_name": customer.company_name,
         "total_shipments": total_shipments,
         "total_quotes": total_quotes,
+        "active_shipments": active_shipments,
+        "accepted_quotations": quote_status.get("ACCEPTED", 0),
+        "rejected_quotations": quote_status.get("REJECTED", 0),
+        "pending_customs_submissions": pending_customs,
+        "documents_requiring_correction": documents_requiring_correction,
+        "weather_alerts": weather_alerts,
+        "unread_notifications": unread_notifications,
         "recent_shipments": [ShipmentResponse.from_orm(s) for s in recent_shipments],
     }
 
@@ -197,10 +227,11 @@ def accept_my_quotation(
 @router.post("/quotations/{quotation_id}/reject", response_model=QuotationCustomerResponse)
 def reject_my_quotation(
     quotation_id: str,
+    data: QuotationRejection | None = None,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    quotation = QuotationService.reject_quotation(db, quotation_id, current_user)
+    quotation = QuotationService.reject_quotation(db, quotation_id, current_user, data.reason if data else None)
     return QuotationService.to_customer_response(quotation)
 
 

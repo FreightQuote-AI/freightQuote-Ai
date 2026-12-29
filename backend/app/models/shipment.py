@@ -44,6 +44,7 @@ class ShipmentRequest(Base):
     customer_id = Column(String(36), ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
     origin = Column(String(128), nullable=False, index=True)
     destination = Column(String(128), nullable=False, index=True)
+    origin_country = Column(String(128), nullable=True)
     cargo_type = Column(String(64), nullable=False, default=CargoType.GENERAL_MERCHANDISE.value)
     container_type = Column(String(32), nullable=False, default=ContainerType.STANDARD_20FT.value)
     container_quantity = Column(Integer, nullable=False, default=1)
@@ -51,6 +52,10 @@ class ShipmentRequest(Base):
     departure_date = Column(String(32), nullable=True)
     priority = Column(String(32), nullable=False, default=RoutingPriority.BALANCED.value)
     special_instructions = Column(Text, nullable=True)
+    cargo_description = Column(Text, nullable=True)
+    country_of_origin = Column(String(128), nullable=True)
+    destination_country = Column(String(128), nullable=True)
+    declared_hs_code = Column(String(32), nullable=True, index=True)
     status = Column(String(32), nullable=False, default=ShipmentStatus.PENDING.value)
     created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
 

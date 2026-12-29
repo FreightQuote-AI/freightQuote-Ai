@@ -1,0 +1,1026 @@
+route_id,origin,destination,distance_nm,transit_days,transshipments,route_type,base_freight_usd
+R001,Chennai,Rotterdam,8650,24.0,1,Transshipment,1850.0
+R002,Chennai,Rotterdam,9100,27.0,2,Transshipment,1720.0
+R003,Chennai,Rotterdam,8950,26.0,1,Transshipment,1780.0
+R004,Chennai,Hamburg,8800,25.0,1,Transshipment,1900.0
+R005,Mumbai,Hamburg,7940,22.0,1,Transshipment,1800.0
+R006,Mumbai,Hamburg,8350,25.0,2,Transshipment,1680.0
+R007,Chennai,Rotterdam,8477,22.1,0,Direct,2109.0
+R008,Chennai,Rotterdam,9082,27.6,2,Transshipment,1628.0
+R009,Chennai,Rotterdam,8910,25.9,1,Transshipment,1739.0
+R010,Chennai,Hamburg,8624,23.0,0,Direct,2166.0
+R011,Chennai,Hamburg,9240,28.7,2,Transshipment,1672.0
+R012,Chennai,Hamburg,9064,27.0,1,Transshipment,1786.0
+R013,Chennai,Antwerp,8428,22.1,0,Direct,2098.0
+R014,Chennai,Antwerp,8600,24.0,1,Transshipment,1840.0
+R015,Chennai,Antwerp,9030,27.6,2,Transshipment,1619.0
+R016,Chennai,Antwerp,8858,25.9,1,Transshipment,1730.0
+R017,Chennai,Felixstowe,8379,21.6,0,Direct,2086.0
+R018,Chennai,Felixstowe,8550,23.5,1,Transshipment,1830.0
+R019,Chennai,Felixstowe,8978,27.0,2,Transshipment,1610.0
+R020,Chennai,Felixstowe,8806,25.4,1,Transshipment,1720.0
+R021,Mumbai,Rotterdam,7644,19.8,0,Direct,1995.0
+R022,Mumbai,Rotterdam,7800,21.5,1,Transshipment,1750.0
+R023,Mumbai,Rotterdam,8190,24.7,2,Transshipment,1540.0
+R024,Mumbai,Rotterdam,8034,23.2,1,Transshipment,1645.0
+R025,Mumbai,Hamburg,7781,20.2,0,Direct,2052.0
+R026,Mumbai,Hamburg,8337,25.3,2,Transshipment,1584.0
+R027,Mumbai,Hamburg,8178,23.8,1,Transshipment,1692.0
+R028,Mumbai,Antwerp,7595,19.3,0,Direct,1972.0
+R029,Mumbai,Antwerp,7750,21.0,1,Transshipment,1730.0
+R030,Mumbai,Antwerp,8138,24.1,2,Transshipment,1522.0
+R031,Mumbai,Antwerp,7982,22.7,1,Transshipment,1626.0
+R032,Mundra,Rotterdam,7448,18.9,0,Direct,1938.0
+R033,Mundra,Rotterdam,7600,20.5,1,Transshipment,1700.0
+R034,Mundra,Rotterdam,7980,23.6,2,Transshipment,1496.0
+R035,Mundra,Rotterdam,7828,22.1,1,Transshipment,1598.0
+R036,Mundra,Hamburg,7595,19.3,0,Direct,1995.0
+R037,Mundra,Hamburg,7750,21.0,1,Transshipment,1750.0
+R038,Mundra,Hamburg,8138,24.1,2,Transshipment,1540.0
+R039,Mundra,Hamburg,7982,22.7,1,Transshipment,1645.0
+R040,Nhava Sheva,Rotterdam,7664,19.8,0,Direct,2006.0
+R041,Nhava Sheva,Rotterdam,7820,21.5,1,Transshipment,1760.0
+R042,Nhava Sheva,Rotterdam,8211,24.7,2,Transshipment,1549.0
+R043,Nhava Sheva,Rotterdam,8055,23.2,1,Transshipment,1654.0
+R044,Nhava Sheva,Hamburg,7801,20.2,0,Direct,2063.0
+R045,Nhava Sheva,Hamburg,7960,22.0,1,Transshipment,1810.0
+R046,Nhava Sheva,Hamburg,8358,25.3,2,Transshipment,1593.0
+R047,Nhava Sheva,Hamburg,8199,23.8,1,Transshipment,1701.0
+R048,Visakhapatnam,Rotterdam,8722,23.0,0,Direct,2189.0
+R049,Visakhapatnam,Rotterdam,8900,25.0,1,Transshipment,1920.0
+R050,Visakhapatnam,Rotterdam,9345,28.7,2,Transshipment,1690.0
+R051,Visakhapatnam,Rotterdam,9167,27.0,1,Transshipment,1805.0
+R052,Kolkata,Rotterdam,8967,23.9,0,Direct,2257.0
+R053,Kolkata,Rotterdam,9150,26.0,1,Transshipment,1980.0
+R054,Kolkata,Rotterdam,9608,29.9,2,Transshipment,1742.0
+R055,Kolkata,Rotterdam,9424,28.1,1,Transshipment,1861.0
+R056,Kochi,Rotterdam,7938,20.7,0,Direct,2041.0
+R057,Kochi,Rotterdam,8100,22.5,1,Transshipment,1790.0
+R058,Kochi,Rotterdam,8505,25.9,2,Transshipment,1575.0
+R059,Kochi,Rotterdam,8343,24.3,1,Transshipment,1683.0
+R060,Chennai,Genoa,6811,17.5,0,Direct,1881.0
+R061,Chennai,Genoa,6950,19.0,1,Transshipment,1650.0
+R062,Chennai,Genoa,7298,21.8,2,Transshipment,1452.0
+R063,Chennai,Genoa,7158,20.5,1,Transshipment,1551.0
+R064,Chennai,Valencia,7203,18.9,0,Direct,1927.0
+R065,Chennai,Valencia,7350,20.5,1,Transshipment,1690.0
+R066,Chennai,Valencia,7718,23.6,2,Transshipment,1487.0
+R067,Chennai,Valencia,7570,22.1,1,Transshipment,1589.0
+R068,Mumbai,Genoa,5978,15.2,0,Direct,1767.0
+R069,Mumbai,Genoa,6100,16.5,1,Transshipment,1550.0
+R070,Mumbai,Genoa,6405,19.0,2,Transshipment,1364.0
+R071,Mumbai,Genoa,6283,17.8,1,Transshipment,1457.0
+R072,Mumbai,Barcelona,6174,16.1,0,Direct,1813.0
+R073,Mumbai,Barcelona,6300,17.5,1,Transshipment,1590.0
+R074,Mumbai,Barcelona,6615,20.1,2,Transshipment,1399.0
+R075,Mumbai,Barcelona,6489,18.9,1,Transshipment,1495.0
+R076,Mundra,Piraeus,5292,13.8,0,Direct,1687.0
+R077,Mundra,Piraeus,5400,15.0,1,Transshipment,1480.0
+R078,Mundra,Piraeus,5670,17.2,2,Transshipment,1302.0
+R079,Mundra,Piraeus,5562,16.2,1,Transshipment,1391.0
+R080,Nhava Sheva,Marseille,6321,16.6,0,Direct,1835.0
+R081,Nhava Sheva,Marseille,6450,18.0,1,Transshipment,1610.0
+R082,Nhava Sheva,Marseille,6772,20.7,2,Transshipment,1417.0
+R083,Nhava Sheva,Marseille,6644,19.4,1,Transshipment,1513.0
+R084,Chennai,Jebel Ali,2254,6.0,0,Direct,969.0
+R085,Chennai,Jebel Ali,2300,6.5,1,Transshipment,850.0
+R086,Chennai,Jebel Ali,2415,7.5,2,Transshipment,748.0
+R087,Chennai,Jebel Ali,2369,7.0,1,Transshipment,799.0
+R088,Mumbai,Jebel Ali,1049,3.2,0,Direct,707.0
+R089,Mumbai,Jebel Ali,1070,3.5,1,Transshipment,620.0
+R090,Mumbai,Jebel Ali,1124,4.0,2,Transshipment,546.0
+R091,Mumbai,Jebel Ali,1102,3.8,1,Transshipment,583.0
+R092,Mundra,Jebel Ali,931,2.8,0,Direct,661.0
+R093,Mundra,Jebel Ali,950,3.0,1,Transshipment,580.0
+R094,Mundra,Jebel Ali,998,3.4,2,Transshipment,510.0
+R095,Mundra,Jebel Ali,978,3.2,1,Transshipment,545.0
+R096,Nhava Sheva,Jebel Ali,1058,3.2,0,Direct,718.0
+R097,Nhava Sheva,Jebel Ali,1080,3.5,1,Transshipment,630.0
+R098,Nhava Sheva,Jebel Ali,1134,4.0,2,Transshipment,554.0
+R099,Nhava Sheva,Jebel Ali,1112,3.8,1,Transshipment,592.0
+R100,Nhava Sheva,Dammam,1421,4.1,0,Direct,809.0
+R101,Nhava Sheva,Dammam,1450,4.5,1,Transshipment,710.0
+R102,Nhava Sheva,Dammam,1522,5.2,2,Transshipment,625.0
+R103,Nhava Sheva,Dammam,1494,4.9,1,Transshipment,667.0
+R104,Kochi,Salalah,1568,4.4,0,Direct,787.0
+R105,Kochi,Salalah,1600,4.8,1,Transshipment,690.0
+R106,Kochi,Salalah,1680,5.5,2,Transshipment,607.0
+R107,Kochi,Salalah,1648,5.2,1,Transshipment,649.0
+R108,Chennai,Singapore,1617,4.6,0,Direct,855.0
+R109,Chennai,Singapore,1650,5.0,1,Transshipment,750.0
+R110,Chennai,Singapore,1732,5.8,2,Transshipment,660.0
+R111,Chennai,Singapore,1700,5.4,1,Transshipment,705.0
+R112,Mumbai,Singapore,2401,6.9,0,Direct,1003.0
+R113,Mumbai,Singapore,2450,7.5,1,Transshipment,880.0
+R114,Mumbai,Singapore,2572,8.6,2,Transshipment,774.0
+R115,Mumbai,Singapore,2524,8.1,1,Transshipment,827.0
+R116,Kolkata,Singapore,1597,4.4,0,Direct,832.0
+R117,Kolkata,Singapore,1630,4.8,1,Transshipment,730.0
+R118,Kolkata,Singapore,1712,5.5,2,Transshipment,642.0
+R119,Kolkata,Singapore,1679,5.2,1,Transshipment,686.0
+R120,Chennai,Port Klang,1490,4.1,0,Direct,821.0
+R121,Chennai,Port Klang,1520,4.5,1,Transshipment,720.0
+R122,Chennai,Port Klang,1596,5.2,2,Transshipment,634.0
+R123,Chennai,Port Klang,1566,4.9,1,Transshipment,677.0
+R124,Chennai,Shanghai,4018,11.0,0,Direct,1425.0
+R125,Chennai,Shanghai,4100,12.0,1,Transshipment,1250.0
+R126,Chennai,Shanghai,4305,13.8,2,Transshipment,1100.0
+R127,Chennai,Shanghai,4223,13.0,1,Transshipment,1175.0
+R128,Mumbai,Shanghai,4802,13.3,0,Direct,1573.0
+R129,Mumbai,Shanghai,4900,14.5,1,Transshipment,1380.0
+R130,Mumbai,Shanghai,5145,16.7,2,Transshipment,1214.0
+R131,Mumbai,Shanghai,5047,15.7,1,Transshipment,1297.0
+R132,Nhava Sheva,Busan,4998,13.8,0,Direct,1619.0
+R133,Nhava Sheva,Busan,5100,15.0,1,Transshipment,1420.0
+R134,Nhava Sheva,Busan,5355,17.2,2,Transshipment,1250.0
+R135,Nhava Sheva,Busan,5253,16.2,1,Transshipment,1335.0
+R136,Mundra,Tokyo,5684,15.6,0,Direct,1767.0
+R137,Mundra,Tokyo,5800,17.0,1,Transshipment,1550.0
+R138,Mundra,Tokyo,6090,19.5,2,Transshipment,1364.0
+R139,Mundra,Tokyo,5974,18.4,1,Transshipment,1457.0
+R140,Chennai,New York/New Jersey,9653,25.8,0,Direct,2793.0
+R141,Chennai,New York/New Jersey,9850,28.0,1,Transshipment,2450.0
+R142,Chennai,New York/New Jersey,10342,32.2,2,Transshipment,2156.0
+R143,Chennai,New York/New Jersey,10146,30.2,1,Transshipment,2303.0
+R144,Mumbai,New York/New Jersey,8869,23.5,0,Direct,2622.0
+R145,Mumbai,New York/New Jersey,9050,25.5,1,Transshipment,2300.0
+R146,Mumbai,New York/New Jersey,9502,29.3,2,Transshipment,2024.0
+R147,Mumbai,New York/New Jersey,9322,27.5,1,Transshipment,2162.0
+R148,Mundra,Savannah,9114,24.4,0,Direct,2679.0
+R149,Mundra,Savannah,9300,26.5,1,Transshipment,2350.0
+R150,Mundra,Savannah,9765,30.5,2,Transshipment,2068.0
+R151,Mundra,Savannah,9579,28.6,1,Transshipment,2209.0
+R152,Nhava Sheva,Houston,9996,27.1,0,Direct,2907.0
+R153,Nhava Sheva,Houston,10200,29.5,1,Transshipment,2550.0
+R154,Nhava Sheva,Houston,10710,33.9,2,Transshipment,2244.0
+R155,Nhava Sheva,Houston,10506,31.9,1,Transshipment,2397.0
+R156,Chennai,Los Angeles,10976,28.5,0,Direct,3135.0
+R157,Chennai,Los Angeles,11200,31.0,1,Transshipment,2750.0
+R158,Chennai,Los Angeles,11760,35.6,2,Transshipment,2420.0
+R159,Chennai,Los Angeles,11536,33.5,1,Transshipment,2585.0
+R160,Mumbai,Los Angeles,11662,30.4,0,Direct,3249.0
+R161,Mumbai,Los Angeles,11900,33.0,1,Transshipment,2850.0
+R162,Mumbai,Los Angeles,12495,37.9,2,Transshipment,2508.0
+R163,Mumbai,Los Angeles,12257,35.6,1,Transshipment,2679.0
+R164,Shanghai,Rotterdam,10339,26.7,0,Direct,2508.0
+R165,Shanghai,Rotterdam,10550,29.0,1,Transshipment,2200.0
+R166,Shanghai,Rotterdam,11078,33.3,2,Transshipment,1936.0
+R167,Shanghai,Rotterdam,10866,31.3,1,Transshipment,2068.0
+R168,Shanghai,Hamburg,10535,27.6,0,Direct,2565.0
+R169,Shanghai,Hamburg,10750,30.0,1,Transshipment,2250.0
+R170,Shanghai,Hamburg,11288,34.5,2,Transshipment,1980.0
+R171,Shanghai,Hamburg,11072,32.4,1,Transshipment,2115.0
+R172,Shanghai,Antwerp,10290,26.2,0,Direct,2485.0
+R173,Shanghai,Antwerp,10500,28.5,1,Transshipment,2180.0
+R174,Shanghai,Antwerp,11025,32.8,2,Transshipment,1918.0
+R175,Shanghai,Antwerp,10815,30.8,1,Transshipment,2049.0
+R176,Ningbo,Rotterdam,10241,26.2,0,Direct,2497.0
+R177,Ningbo,Rotterdam,10450,28.5,1,Transshipment,2190.0
+R178,Ningbo,Rotterdam,10972,32.8,2,Transshipment,1927.0
+R179,Ningbo,Rotterdam,10764,30.8,1,Transshipment,2059.0
+R180,Ningbo,Hamburg,10437,27.1,0,Direct,2554.0
+R181,Ningbo,Hamburg,10650,29.5,1,Transshipment,2240.0
+R182,Ningbo,Hamburg,11182,33.9,2,Transshipment,1971.0
+R183,Ningbo,Hamburg,10970,31.9,1,Transshipment,2106.0
+R184,Shenzhen,Rotterdam,9751,24.8,0,Direct,2394.0
+R185,Shenzhen,Rotterdam,9950,27.0,1,Transshipment,2100.0
+R186,Shenzhen,Rotterdam,10448,31.0,2,Transshipment,1848.0
+R187,Shenzhen,Rotterdam,10248,29.2,1,Transshipment,1974.0
+R188,Guangzhou,Rotterdam,9849,25.3,0,Direct,2417.0
+R189,Guangzhou,Rotterdam,10050,27.5,1,Transshipment,2120.0
+R190,Guangzhou,Rotterdam,10552,31.6,2,Transshipment,1866.0
+R191,Guangzhou,Rotterdam,10352,29.7,1,Transshipment,1993.0
+R192,Hong Kong,Rotterdam,9653,24.4,0,Direct,2371.0
+R193,Hong Kong,Rotterdam,9850,26.5,1,Transshipment,2080.0
+R194,Hong Kong,Rotterdam,10342,30.5,2,Transshipment,1830.0
+R195,Hong Kong,Rotterdam,10146,28.6,1,Transshipment,1955.0
+R196,Hong Kong,Hamburg,9849,25.3,0,Direct,2428.0
+R197,Hong Kong,Hamburg,10050,27.5,1,Transshipment,2130.0
+R198,Hong Kong,Hamburg,10552,31.6,2,Transshipment,1874.0
+R199,Hong Kong,Hamburg,10352,29.7,1,Transshipment,2002.0
+R200,Busan,Rotterdam,10682,27.6,0,Direct,2599.0
+R201,Busan,Rotterdam,10900,30.0,1,Transshipment,2280.0
+R202,Busan,Rotterdam,11445,34.5,2,Transshipment,2006.0
+R203,Busan,Rotterdam,11227,32.4,1,Transshipment,2143.0
+R204,Tokyo,Rotterdam,10976,28.5,0,Direct,2679.0
+R205,Tokyo,Rotterdam,11200,31.0,1,Transshipment,2350.0
+R206,Tokyo,Rotterdam,11760,35.6,2,Transshipment,2068.0
+R207,Tokyo,Rotterdam,11536,33.5,1,Transshipment,2209.0
+R208,Yokohama,Hamburg,11172,29.0,0,Direct,2725.0
+R209,Yokohama,Hamburg,11400,31.5,1,Transshipment,2390.0
+R210,Yokohama,Hamburg,11970,36.2,2,Transshipment,2103.0
+R211,Yokohama,Hamburg,11742,34.0,1,Transshipment,2247.0
+R212,Kaohsiung,Rotterdam,9898,25.3,0,Direct,2440.0
+R213,Kaohsiung,Rotterdam,10100,27.5,1,Transshipment,2140.0
+R214,Kaohsiung,Rotterdam,10605,31.6,2,Transshipment,1883.0
+R215,Kaohsiung,Rotterdam,10403,29.7,1,Transshipment,2012.0
+R216,Shanghai,Los Angeles,5586,13.8,0,Direct,1881.0
+R217,Shanghai,Los Angeles,5700,15.0,1,Transshipment,1650.0
+R218,Shanghai,Los Angeles,5985,17.2,2,Transshipment,1452.0
+R219,Shanghai,Los Angeles,5871,16.2,1,Transshipment,1551.0
+R220,Shanghai,Long Beach,5606,13.8,0,Direct,1892.0
+R221,Shanghai,Long Beach,5720,15.0,1,Transshipment,1660.0
+R222,Shanghai,Long Beach,6006,17.2,2,Transshipment,1461.0
+R223,Shanghai,Long Beach,5892,16.2,1,Transshipment,1560.0
+R224,Shanghai,Oakland,5439,13.3,0,Direct,1847.0
+R225,Shanghai,Oakland,5550,14.5,1,Transshipment,1620.0
+R226,Shanghai,Oakland,5828,16.7,2,Transshipment,1426.0
+R227,Shanghai,Oakland,5716,15.7,1,Transshipment,1523.0
+R228,Shanghai,Seattle,5047,12.4,0,Direct,1801.0
+R229,Shanghai,Seattle,5150,13.5,1,Transshipment,1580.0
+R230,Shanghai,Seattle,5408,15.5,2,Transshipment,1390.0
+R231,Shanghai,Seattle,5304,14.6,1,Transshipment,1485.0
+R232,Ningbo,Los Angeles,5537,13.6,0,Direct,1870.0
+R233,Ningbo,Los Angeles,5650,14.8,1,Transshipment,1640.0
+R234,Ningbo,Los Angeles,5932,17.0,2,Transshipment,1443.0
+R235,Ningbo,Los Angeles,5820,16.0,1,Transshipment,1542.0
+R236,Shenzhen,Los Angeles,6223,15.2,0,Direct,1961.0
+R237,Shenzhen,Los Angeles,6350,16.5,1,Transshipment,1720.0
+R238,Shenzhen,Los Angeles,6668,19.0,2,Transshipment,1514.0
+R239,Shenzhen,Los Angeles,6540,17.8,1,Transshipment,1617.0
+R240,Hong Kong,Los Angeles,6272,15.5,0,Direct,1972.0
+R241,Hong Kong,Los Angeles,6400,16.8,1,Transshipment,1730.0
+R242,Hong Kong,Los Angeles,6720,19.3,2,Transshipment,1522.0
+R243,Hong Kong,Los Angeles,6592,18.1,1,Transshipment,1626.0
+R244,Busan,Los Angeles,4998,12.0,0,Direct,1733.0
+R245,Busan,Los Angeles,5100,13.0,1,Transshipment,1520.0
+R246,Busan,Los Angeles,5355,14.9,2,Transshipment,1338.0
+R247,Busan,Los Angeles,5253,14.0,1,Transshipment,1429.0
+R248,Busan,Seattle,4508,11.0,0,Direct,1676.0
+R249,Busan,Seattle,4600,12.0,1,Transshipment,1470.0
+R250,Busan,Seattle,4830,13.8,2,Transshipment,1294.0
+R251,Busan,Seattle,4738,13.0,1,Transshipment,1382.0
+R252,Tokyo,Los Angeles,4704,11.5,0,Direct,1699.0
+R253,Tokyo,Los Angeles,4800,12.5,1,Transshipment,1490.0
+R254,Tokyo,Los Angeles,5040,14.4,2,Transshipment,1311.0
+R255,Tokyo,Los Angeles,4944,13.5,1,Transshipment,1401.0
+R256,Tokyo,Seattle,4214,10.3,0,Direct,1630.0
+R257,Tokyo,Seattle,4300,11.2,1,Transshipment,1430.0
+R258,Tokyo,Seattle,4515,12.9,2,Transshipment,1258.0
+R259,Tokyo,Seattle,4429,12.1,1,Transshipment,1344.0
+R260,Yokohama,Oakland,4557,11.2,0,Direct,1664.0
+R261,Yokohama,Oakland,4650,12.2,1,Transshipment,1460.0
+R262,Yokohama,Oakland,4882,14.0,2,Transshipment,1285.0
+R263,Yokohama,Oakland,4790,13.2,1,Transshipment,1372.0
+R264,Kaohsiung,Los Angeles,6076,14.9,0,Direct,1938.0
+R265,Kaohsiung,Los Angeles,6200,16.2,1,Transshipment,1700.0
+R266,Kaohsiung,Los Angeles,6510,18.6,2,Transshipment,1496.0
+R267,Kaohsiung,Los Angeles,6386,17.5,1,Transshipment,1598.0
+R268,Hai Phong,Los Angeles,6811,16.6,0,Direct,2075.0
+R269,Hai Phong,Los Angeles,6950,18.0,1,Transshipment,1820.0
+R270,Hai Phong,Los Angeles,7298,20.7,2,Transshipment,1602.0
+R271,Hai Phong,Los Angeles,7158,19.4,1,Transshipment,1711.0
+R272,Ho Chi Minh City,Los Angeles,7056,17.5,0,Direct,2143.0
+R273,Ho Chi Minh City,Los Angeles,7200,19.0,1,Transshipment,1880.0
+R274,Ho Chi Minh City,Los Angeles,7560,21.8,2,Transshipment,1654.0
+R275,Ho Chi Minh City,Los Angeles,7416,20.5,1,Transshipment,1767.0
+R276,Shanghai,New York/New Jersey,10388,25.8,0,Direct,2964.0
+R277,Shanghai,New York/New Jersey,10600,28.0,1,Transshipment,2600.0
+R278,Shanghai,New York/New Jersey,11130,32.2,2,Transshipment,2288.0
+R279,Shanghai,New York/New Jersey,10918,30.2,1,Transshipment,2444.0
+R280,Shanghai,Savannah,10094,24.8,0,Direct,2907.0
+R281,Shanghai,Savannah,10300,27.0,1,Transshipment,2550.0
+R282,Shanghai,Savannah,10815,31.0,2,Transshipment,2244.0
+R283,Shanghai,Savannah,10609,29.2,1,Transshipment,2397.0
+R284,Ningbo,New York/New Jersey,10290,25.6,0,Direct,2941.0
+R285,Ningbo,New York/New Jersey,10500,27.8,1,Transshipment,2580.0
+R286,Ningbo,New York/New Jersey,11025,32.0,2,Transshipment,2270.0
+R287,Ningbo,New York/New Jersey,10815,30.0,1,Transshipment,2425.0
+R288,Shenzhen,Norfolk,10584,26.2,0,Direct,3021.0
+R289,Shenzhen,Norfolk,10800,28.5,1,Transshipment,2650.0
+R290,Shenzhen,Norfolk,11340,32.8,2,Transshipment,2332.0
+R291,Shenzhen,Norfolk,11124,30.8,1,Transshipment,2491.0
+R292,Hong Kong,Charleston,10192,25.0,0,Direct,2918.0
+R293,Hong Kong,Charleston,10400,27.2,1,Transshipment,2560.0
+R294,Hong Kong,Charleston,10920,31.3,2,Transshipment,2253.0
+R295,Hong Kong,Charleston,10712,29.4,1,Transshipment,2406.0
+R296,Busan,New York/New Jersey,9898,24.4,0,Direct,2850.0
+R297,Busan,New York/New Jersey,10100,26.5,1,Transshipment,2500.0
+R298,Busan,New York/New Jersey,10605,30.5,2,Transshipment,2200.0
+R299,Busan,New York/New Jersey,10403,28.6,1,Transshipment,2350.0
+R300,Singapore,Rotterdam,8134,20.2,0,Direct,2029.0
+R301,Singapore,Rotterdam,8300,22.0,1,Transshipment,1780.0
+R302,Singapore,Rotterdam,8715,25.3,2,Transshipment,1566.0
+R303,Singapore,Rotterdam,8549,23.8,1,Transshipment,1673.0
+R304,Singapore,Hamburg,8330,21.2,0,Direct,2086.0
+R305,Singapore,Hamburg,8500,23.0,1,Transshipment,1830.0
+R306,Singapore,Hamburg,8925,26.4,2,Transshipment,1610.0
+R307,Singapore,Hamburg,8755,24.8,1,Transshipment,1720.0
+R308,Singapore,Antwerp,8085,20.1,0,Direct,2006.0
+R309,Singapore,Antwerp,8250,21.8,1,Transshipment,1760.0
+R310,Singapore,Antwerp,8662,25.1,2,Transshipment,1549.0
+R311,Singapore,Antwerp,8498,23.5,1,Transshipment,1654.0
+R312,Port Klang,Rotterdam,7987,19.8,0,Direct,1995.0
+R313,Port Klang,Rotterdam,8150,21.5,1,Transshipment,1750.0
+R314,Port Klang,Rotterdam,8558,24.7,2,Transshipment,1540.0
+R315,Port Klang,Rotterdam,8394,23.2,1,Transshipment,1645.0
+R316,Tanjung Pelepas,Rotterdam,8114,20.2,0,Direct,2018.0
+R317,Tanjung Pelepas,Rotterdam,8280,22.0,1,Transshipment,1770.0
+R318,Tanjung Pelepas,Rotterdam,8694,25.3,2,Transshipment,1558.0
+R319,Tanjung Pelepas,Rotterdam,8528,23.8,1,Transshipment,1664.0
+R320,Laem Chabang,Rotterdam,8771,22.1,0,Direct,2155.0
+R321,Laem Chabang,Rotterdam,8950,24.0,1,Transshipment,1890.0
+R322,Laem Chabang,Rotterdam,9398,27.6,2,Transshipment,1663.0
+R323,Laem Chabang,Rotterdam,9218,25.9,1,Transshipment,1777.0
+R324,Jakarta,Rotterdam,8526,21.6,0,Direct,2120.0
+R325,Jakarta,Rotterdam,8700,23.5,1,Transshipment,1860.0
+R326,Jakarta,Rotterdam,9135,27.0,2,Transshipment,1637.0
+R327,Jakarta,Rotterdam,8961,25.4,1,Transshipment,1748.0
+R328,Manila,Rotterdam,9212,23.5,0,Direct,2257.0
+R329,Manila,Rotterdam,9400,25.5,1,Transshipment,1980.0
+R330,Manila,Rotterdam,9870,29.3,2,Transshipment,1742.0
+R331,Manila,Rotterdam,9682,27.5,1,Transshipment,1861.0
+R332,Singapore,Los Angeles,7742,19.3,0,Direct,2223.0
+R333,Singapore,Los Angeles,7900,21.0,1,Transshipment,1950.0
+R334,Singapore,Los Angeles,8295,24.1,2,Transshipment,1716.0
+R335,Singapore,Los Angeles,8137,22.7,1,Transshipment,1833.0
+R336,Singapore,New York/New Jersey,9947,24.8,0,Direct,2827.0
+R337,Singapore,New York/New Jersey,10150,27.0,1,Transshipment,2480.0
+R338,Singapore,New York/New Jersey,10658,31.0,2,Transshipment,2182.0
+R339,Singapore,New York/New Jersey,10454,29.2,1,Transshipment,2331.0
+R340,Port Klang,Los Angeles,7938,19.8,0,Direct,2257.0
+R341,Port Klang,Los Angeles,8100,21.5,1,Transshipment,1980.0
+R342,Port Klang,Los Angeles,8505,24.7,2,Transshipment,1742.0
+R343,Port Klang,Los Angeles,8343,23.2,1,Transshipment,1861.0
+R344,Laem Chabang,Los Angeles,7448,18.4,0,Direct,2189.0
+R345,Laem Chabang,Los Angeles,7600,20.0,1,Transshipment,1920.0
+R346,Laem Chabang,Los Angeles,7980,23.0,2,Transshipment,1690.0
+R347,Laem Chabang,Los Angeles,7828,21.6,1,Transshipment,1805.0
+R348,Jakarta,Los Angeles,8134,20.2,0,Direct,2303.0
+R349,Jakarta,Los Angeles,8300,22.0,1,Transshipment,2020.0
+R350,Jakarta,Los Angeles,8715,25.3,2,Transshipment,1778.0
+R351,Jakarta,Los Angeles,8549,23.8,1,Transshipment,1899.0
+R352,Rotterdam,New York/New Jersey,3381,8.7,0,Direct,1539.0
+R353,Rotterdam,New York/New Jersey,3450,9.5,1,Transshipment,1350.0
+R354,Rotterdam,New York/New Jersey,3622,10.9,2,Transshipment,1188.0
+R355,Rotterdam,New York/New Jersey,3554,10.3,1,Transshipment,1269.0
+R356,Rotterdam,Savannah,3773,9.7,0,Direct,1619.0
+R357,Rotterdam,Savannah,3850,10.5,1,Transshipment,1420.0
+R358,Rotterdam,Savannah,4042,12.1,2,Transshipment,1250.0
+R359,Rotterdam,Savannah,3966,11.3,1,Transshipment,1335.0
+R360,Rotterdam,Houston,4655,12.0,0,Direct,1767.0
+R361,Rotterdam,Houston,4750,13.0,1,Transshipment,1550.0
+R362,Rotterdam,Houston,4988,14.9,2,Transshipment,1364.0
+R363,Rotterdam,Houston,4892,14.0,1,Transshipment,1457.0
+R364,Rotterdam,Montreal,3185,8.3,0,Direct,1505.0
+R365,Rotterdam,Montreal,3250,9.0,1,Transshipment,1320.0
+R366,Rotterdam,Montreal,3412,10.3,2,Transshipment,1162.0
+R367,Rotterdam,Montreal,3348,9.7,1,Transshipment,1241.0
+R368,Hamburg,New York/New Jersey,3577,9.2,0,Direct,1573.0
+R369,Hamburg,New York/New Jersey,3650,10.0,1,Transshipment,1380.0
+R370,Hamburg,New York/New Jersey,3832,11.5,2,Transshipment,1214.0
+R371,Hamburg,New York/New Jersey,3760,10.8,1,Transshipment,1297.0
+R372,Hamburg,Savannah,3969,10.1,0,Direct,1653.0
+R373,Hamburg,Savannah,4050,11.0,1,Transshipment,1450.0
+R374,Hamburg,Savannah,4252,12.6,2,Transshipment,1276.0
+R375,Hamburg,Savannah,4172,11.9,1,Transshipment,1363.0
+R376,Antwerp,New York/New Jersey,3332,8.5,0,Direct,1528.0
+R377,Antwerp,New York/New Jersey,3400,9.2,1,Transshipment,1340.0
+R378,Antwerp,New York/New Jersey,3570,10.6,2,Transshipment,1179.0
+R379,Antwerp,New York/New Jersey,3502,9.9,1,Transshipment,1260.0
+R380,Antwerp,Norfolk,3479,9.0,0,Direct,1562.0
+R381,Antwerp,Norfolk,3550,9.8,1,Transshipment,1370.0
+R382,Antwerp,Norfolk,3728,11.3,2,Transshipment,1206.0
+R383,Antwerp,Norfolk,3656,10.6,1,Transshipment,1288.0
+R384,Felixstowe,New York/New Jersey,3283,8.3,0,Direct,1505.0
+R385,Felixstowe,New York/New Jersey,3350,9.0,1,Transshipment,1320.0
+R386,Felixstowe,New York/New Jersey,3518,10.3,2,Transshipment,1162.0
+R387,Felixstowe,New York/New Jersey,3450,9.7,1,Transshipment,1241.0
+R388,Southampton,New York/New Jersey,3136,8.1,0,Direct,1482.0
+R389,Southampton,New York/New Jersey,3200,8.8,1,Transshipment,1300.0
+R390,Southampton,New York/New Jersey,3360,10.1,2,Transshipment,1144.0
+R391,Southampton,New York/New Jersey,3296,9.5,1,Transshipment,1222.0
+R392,Le Havre,New York/New Jersey,3185,8.3,0,Direct,1493.0
+R393,Le Havre,New York/New Jersey,3250,9.0,1,Transshipment,1310.0
+R394,Le Havre,New York/New Jersey,3412,10.3,2,Transshipment,1153.0
+R395,Le Havre,New York/New Jersey,3348,9.7,1,Transshipment,1231.0
+R396,Bremerhaven,New York/New Jersey,3528,9.0,0,Direct,1550.0
+R397,Bremerhaven,New York/New Jersey,3600,9.8,1,Transshipment,1360.0
+R398,Bremerhaven,New York/New Jersey,3780,11.3,2,Transshipment,1197.0
+R399,Bremerhaven,New York/New Jersey,3708,10.6,1,Transshipment,1278.0
+R400,Algeciras,New York/New Jersey,3185,8.1,0,Direct,1471.0
+R401,Algeciras,New York/New Jersey,3250,8.8,1,Transshipment,1290.0
+R402,Algeciras,New York/New Jersey,3412,10.1,2,Transshipment,1135.0
+R403,Algeciras,New York/New Jersey,3348,9.5,1,Transshipment,1213.0
+R404,Valencia,New York/New Jersey,3626,9.2,0,Direct,1562.0
+R405,Valencia,New York/New Jersey,3700,10.0,1,Transshipment,1370.0
+R406,Valencia,New York/New Jersey,3885,11.5,2,Transshipment,1206.0
+R407,Valencia,New York/New Jersey,3811,10.8,1,Transshipment,1288.0
+R408,Genoa,New York/New Jersey,3969,10.1,0,Direct,1619.0
+R409,Genoa,New York/New Jersey,4050,11.0,1,Transshipment,1420.0
+R410,Genoa,New York/New Jersey,4252,12.6,2,Transshipment,1250.0
+R411,Genoa,New York/New Jersey,4172,11.9,1,Transshipment,1335.0
+R412,Jebel Ali,Rotterdam,6272,16.1,0,Direct,1733.0
+R413,Jebel Ali,Rotterdam,6400,17.5,1,Transshipment,1520.0
+R414,Jebel Ali,Rotterdam,6720,20.1,2,Transshipment,1338.0
+R415,Jebel Ali,Rotterdam,6592,18.9,1,Transshipment,1429.0
+R416,Jebel Ali,Hamburg,6468,16.6,0,Direct,1778.0
+R417,Jebel Ali,Hamburg,6600,18.0,1,Transshipment,1560.0
+R418,Jebel Ali,Hamburg,6930,20.7,2,Transshipment,1373.0
+R419,Jebel Ali,Hamburg,6798,19.4,1,Transshipment,1466.0
+R420,Jebel Ali,New York/New Jersey,7497,19.3,0,Direct,2337.0
+R421,Jebel Ali,New York/New Jersey,7650,21.0,1,Transshipment,2050.0
+R422,Jebel Ali,New York/New Jersey,8032,24.1,2,Transshipment,1804.0
+R423,Jebel Ali,New York/New Jersey,7880,22.7,1,Transshipment,1927.0
+R424,Khalifa Port,Rotterdam,6321,16.4,0,Direct,1744.0
+R425,Khalifa Port,Rotterdam,6450,17.8,1,Transshipment,1530.0
+R426,Khalifa Port,Rotterdam,6772,20.5,2,Transshipment,1346.0
+R427,Khalifa Port,Rotterdam,6644,19.2,1,Transshipment,1438.0
+R428,Dammam,Rotterdam,6566,17.0,0,Direct,1813.0
+R429,Dammam,Rotterdam,6700,18.5,1,Transshipment,1590.0
+R430,Dammam,Rotterdam,7035,21.3,2,Transshipment,1399.0
+R431,Dammam,Rotterdam,6901,20.0,1,Transshipment,1495.0
+R432,Salalah,Rotterdam,5341,13.6,0,Direct,1619.0
+R433,Salalah,Rotterdam,5450,14.8,1,Transshipment,1420.0
+R434,Salalah,Rotterdam,5722,17.0,2,Transshipment,1250.0
+R435,Salalah,Rotterdam,5614,16.0,1,Transshipment,1335.0
+R436,Durban,Rotterdam,6958,17.9,0,Direct,1961.0
+R437,Durban,Rotterdam,7100,19.5,1,Transshipment,1720.0
+R438,Durban,Rotterdam,7455,22.4,2,Transshipment,1514.0
+R439,Durban,Rotterdam,7313,21.1,1,Transshipment,1617.0
+R440,Cape Town,Rotterdam,5978,15.2,0,Direct,1824.0
+R441,Cape Town,Rotterdam,6100,16.5,1,Transshipment,1600.0
+R442,Cape Town,Rotterdam,6405,19.0,2,Transshipment,1408.0
+R443,Cape Town,Rotterdam,6283,17.8,1,Transshipment,1504.0
+R444,Mombasa,Rotterdam,6223,15.6,0,Direct,1870.0
+R445,Mombasa,Rotterdam,6350,17.0,1,Transshipment,1640.0
+R446,Mombasa,Rotterdam,6668,19.5,2,Transshipment,1443.0
+R447,Mombasa,Rotterdam,6540,18.4,1,Transshipment,1542.0
+R448,Tanger Med,Rotterdam,1225,3.2,0,Direct,855.0
+R449,Tanger Med,Rotterdam,1250,3.5,1,Transshipment,750.0
+R450,Tanger Med,Rotterdam,1312,4.0,2,Transshipment,660.0
+R451,Tanger Med,Rotterdam,1288,3.8,1,Transshipment,705.0
+R452,Tanger Med,New York/New Jersey,3087,7.8,0,Direct,1459.0
+R453,Tanger Med,New York/New Jersey,3150,8.5,1,Transshipment,1280.0
+R454,Tanger Med,New York/New Jersey,3308,9.8,2,Transshipment,1126.0
+R455,Tanger Med,New York/New Jersey,3244,9.2,1,Transshipment,1203.0
+R456,Alexandria,Rotterdam,3038,7.8,0,Direct,1345.0
+R457,Alexandria,Rotterdam,3100,8.5,1,Transshipment,1180.0
+R458,Alexandria,Rotterdam,3255,9.8,2,Transshipment,1038.0
+R459,Alexandria,Rotterdam,3193,9.2,1,Transshipment,1109.0
+R460,Lagos,Rotterdam,4263,11.0,0,Direct,1687.0
+R461,Lagos,Rotterdam,4350,12.0,1,Transshipment,1480.0
+R462,Lagos,Rotterdam,4568,13.8,2,Transshipment,1302.0
+R463,Lagos,Rotterdam,4480,13.0,1,Transshipment,1391.0
+R464,Tema,Rotterdam,3969,10.1,0,Direct,1630.0
+R465,Tema,Rotterdam,4050,11.0,1,Transshipment,1430.0
+R466,Tema,Rotterdam,4252,12.6,2,Transshipment,1258.0
+R467,Tema,Rotterdam,4172,11.9,1,Transshipment,1344.0
+R468,Durban,Singapore,4508,11.5,0,Direct,1573.0
+R469,Durban,Singapore,4600,12.5,1,Transshipment,1380.0
+R470,Durban,Singapore,4830,14.4,2,Transshipment,1214.0
+R471,Durban,Singapore,4738,13.5,1,Transshipment,1297.0
+R472,Mombasa,Jebel Ali,2058,5.3,0,Direct,969.0
+R473,Mombasa,Jebel Ali,2100,5.8,1,Transshipment,850.0
+R474,Mombasa,Jebel Ali,2205,6.7,2,Transshipment,748.0
+R475,Mombasa,Jebel Ali,2163,6.3,1,Transshipment,799.0
+R476,Santos,Rotterdam,5439,13.8,0,Direct,1915.0
+R477,Santos,Rotterdam,5550,15.0,1,Transshipment,1680.0
+R478,Santos,Rotterdam,5828,17.2,2,Transshipment,1478.0
+R479,Santos,Rotterdam,5716,16.2,1,Transshipment,1579.0
+R480,Santos,New York/New Jersey,4753,12.4,0,Direct,1813.0
+R481,Santos,New York/New Jersey,4850,13.5,1,Transshipment,1590.0
+R482,Santos,New York/New Jersey,5092,15.5,2,Transshipment,1399.0
+R483,Santos,New York/New Jersey,4996,14.6,1,Transshipment,1495.0
+R484,Buenos Aires,Rotterdam,6223,16.1,0,Direct,2075.0
+R485,Buenos Aires,Rotterdam,6350,17.5,1,Transshipment,1820.0
+R486,Buenos Aires,Rotterdam,6668,20.1,2,Transshipment,1602.0
+R487,Buenos Aires,Rotterdam,6540,18.9,1,Transshipment,1711.0
+R488,Rio de Janeiro,Rotterdam,5243,13.3,0,Direct,1870.0
+R489,Rio de Janeiro,Rotterdam,5350,14.5,1,Transshipment,1640.0
+R490,Rio de Janeiro,Rotterdam,5618,16.7,2,Transshipment,1443.0
+R491,Rio de Janeiro,Rotterdam,5510,15.7,1,Transshipment,1542.0
+R492,Cartagena,Houston,1568,4.1,0,Direct,935.0
+R493,Cartagena,Houston,1600,4.5,1,Transshipment,820.0
+R494,Cartagena,Houston,1680,5.2,2,Transshipment,722.0
+R495,Cartagena,Houston,1648,4.9,1,Transshipment,771.0
+R496,Colon,New York/New Jersey,2009,5.3,0,Direct,1117.0
+R497,Colon,New York/New Jersey,2050,5.8,1,Transshipment,980.0
+R498,Colon,New York/New Jersey,2152,6.7,2,Transshipment,862.0
+R499,Colon,New York/New Jersey,2112,6.3,1,Transshipment,921.0
+R500,Callao,Los Angeles,3626,9.4,0,Direct,1607.0
+R501,Callao,Los Angeles,3700,10.2,1,Transshipment,1410.0
+R502,Callao,Los Angeles,3885,11.7,2,Transshipment,1241.0
+R503,Callao,Los Angeles,3811,11.0,1,Transshipment,1325.0
+R504,Valparaiso,Los Angeles,4704,12.0,0,Direct,1778.0
+R505,Valparaiso,Los Angeles,4800,13.0,1,Transshipment,1560.0
+R506,Valparaiso,Los Angeles,5040,14.9,2,Transshipment,1373.0
+R507,Valparaiso,Los Angeles,4944,14.0,1,Transshipment,1466.0
+R508,Sydney,Singapore,4312,11.0,0,Direct,1505.0
+R509,Sydney,Singapore,4400,12.0,1,Transshipment,1320.0
+R510,Sydney,Singapore,4620,13.8,2,Transshipment,1162.0
+R511,Sydney,Singapore,4532,13.0,1,Transshipment,1241.0
+R512,Sydney,Los Angeles,6370,16.1,0,Direct,2109.0
+R513,Sydney,Los Angeles,6500,17.5,1,Transshipment,1850.0
+R514,Sydney,Los Angeles,6825,20.1,2,Transshipment,1628.0
+R515,Sydney,Los Angeles,6695,18.9,1,Transshipment,1739.0
+R516,Melbourne,Singapore,4067,10.6,0,Direct,1471.0
+R517,Melbourne,Singapore,4150,11.5,1,Transshipment,1290.0
+R518,Melbourne,Singapore,4358,13.2,2,Transshipment,1135.0
+R519,Melbourne,Singapore,4274,12.4,1,Transshipment,1213.0
+R520,Brisbane,Singapore,4116,10.7,0,Direct,1482.0
+R521,Brisbane,Singapore,4200,11.6,1,Transshipment,1300.0
+R522,Brisbane,Singapore,4410,13.3,2,Transshipment,1144.0
+R523,Brisbane,Singapore,4326,12.5,1,Transshipment,1222.0
+R524,Fremantle,Singapore,2107,5.5,0,Direct,935.0
+R525,Fremantle,Singapore,2150,6.0,1,Transshipment,820.0
+R526,Fremantle,Singapore,2258,6.9,2,Transshipment,722.0
+R527,Fremantle,Singapore,2214,6.5,1,Transshipment,771.0
+R528,Auckland,Los Angeles,5537,13.8,0,Direct,1961.0
+R529,Auckland,Los Angeles,5650,15.0,1,Transshipment,1720.0
+R530,Auckland,Los Angeles,5932,17.2,2,Transshipment,1514.0
+R531,Auckland,Los Angeles,5820,16.2,1,Transshipment,1617.0
+R532,Sydney,Rotterdam,11711,30.4,0,Direct,2907.0
+R533,Sydney,Rotterdam,11950,33.0,1,Transshipment,2550.0
+R534,Sydney,Rotterdam,12548,37.9,2,Transshipment,2244.0
+R535,Sydney,Rotterdam,12308,35.6,1,Transshipment,2397.0
+R536,Shanghai,Singapore,2205,5.7,0,Direct,775.0
+R537,Shanghai,Singapore,2250,6.2,1,Transshipment,680.0
+R538,Shanghai,Singapore,2362,7.1,2,Transshipment,598.0
+R539,Shanghai,Singapore,2318,6.7,1,Transshipment,639.0
+R540,Shanghai,Busan,500,1.7,0,Direct,433.0
+R541,Shanghai,Busan,510,1.8,1,Transshipment,380.0
+R542,Shanghai,Busan,536,2.1,2,Transshipment,334.0
+R543,Shanghai,Busan,525,1.9,1,Transshipment,357.0
+R544,Shanghai,Tokyo,1029,2.9,0,Direct,593.0
+R545,Shanghai,Tokyo,1050,3.2,1,Transshipment,520.0
+R546,Shanghai,Tokyo,1102,3.7,2,Transshipment,458.0
+R547,Shanghai,Tokyo,1082,3.5,1,Transshipment,489.0
+R548,Shenzhen,Singapore,1421,3.7,0,Direct,638.0
+R549,Shenzhen,Singapore,1450,4.0,1,Transshipment,560.0
+R550,Shenzhen,Singapore,1522,4.6,2,Transshipment,493.0
+R551,Shenzhen,Singapore,1494,4.3,1,Transshipment,526.0
+R552,Hong Kong,Singapore,1411,3.7,0,Direct,627.0
+R553,Hong Kong,Singapore,1440,4.0,1,Transshipment,550.0
+R554,Hong Kong,Singapore,1512,4.6,2,Transshipment,484.0
+R555,Hong Kong,Singapore,1483,4.3,1,Transshipment,517.0
+R556,Busan,Tokyo,608,1.8,0,Direct,467.0
+R557,Busan,Tokyo,620,2.0,1,Transshipment,410.0
+R558,Busan,Tokyo,651,2.3,2,Transshipment,361.0
+R559,Busan,Tokyo,639,2.2,1,Transshipment,385.0
+R560,Kaohsiung,Tokyo,1274,3.5,0,Direct,638.0
+R561,Kaohsiung,Tokyo,1300,3.8,1,Transshipment,560.0
+R562,Kaohsiung,Tokyo,1365,4.4,2,Transshipment,493.0
+R563,Kaohsiung,Tokyo,1339,4.1,1,Transshipment,526.0
+R564,Singapore,Jakarta,519,1.7,0,Direct,410.0
+R565,Singapore,Jakarta,530,1.8,1,Transshipment,360.0
+R566,Singapore,Jakarta,556,2.1,2,Transshipment,317.0
+R567,Singapore,Jakarta,546,1.9,1,Transshipment,338.0
+R568,Singapore,Bangkok,804,2.3,0,Direct,490.0
+R569,Singapore,Bangkok,820,2.5,1,Transshipment,430.0
+R570,Singapore,Bangkok,861,2.9,2,Transshipment,378.0
+R571,Singapore,Bangkok,845,2.7,1,Transshipment,404.0
+R572,Singapore,Ho Chi Minh City,617,1.8,0,Direct,445.0
+R573,Singapore,Ho Chi Minh City,630,2.0,1,Transshipment,390.0
+R574,Singapore,Ho Chi Minh City,662,2.3,2,Transshipment,343.0
+R575,Singapore,Ho Chi Minh City,649,2.2,1,Transshipment,367.0
+R576,Singapore,Manila,1313,3.5,0,Direct,616.0
+R577,Singapore,Manila,1340,3.8,1,Transshipment,540.0
+R578,Singapore,Manila,1407,4.4,2,Transshipment,475.0
+R579,Singapore,Manila,1380,4.1,1,Transshipment,508.0
+R580,Colombo,Singapore,1548,4.1,0,Direct,707.0
+R581,Colombo,Singapore,1580,4.5,1,Transshipment,620.0
+R582,Colombo,Singapore,1659,5.2,2,Transshipment,546.0
+R583,Colombo,Singapore,1627,4.9,1,Transshipment,583.0
+R584,Jebel Ali,Dammam,441,1.4,0,Direct,365.0
+R585,Jebel Ali,Dammam,450,1.5,1,Transshipment,320.0
+R586,Jebel Ali,Dammam,472,1.7,2,Transshipment,282.0
+R587,Jebel Ali,Dammam,464,1.6,1,Transshipment,301.0
+R588,Rotterdam,Chennai,8650,24.0,1,Transshipment,1702.0
+R589,Rotterdam,Chennai,8477,22.1,0,Direct,1998.0
+R590,Rotterdam,Chennai,9169,28.3,2,Transshipment,1517.0
+R591,Hamburg,Chennai,8800,25.0,1,Transshipment,1748.0
+R592,Hamburg,Chennai,8624,23.0,0,Direct,2052.0
+R593,Hamburg,Chennai,9328,29.5,2,Transshipment,1558.0
+R594,Antwerp,Chennai,8600,24.0,1,Transshipment,1693.0
+R595,Antwerp,Chennai,8428,22.1,0,Direct,1987.0
+R596,Antwerp,Chennai,9116,28.3,2,Transshipment,1509.0
+R597,Felixstowe,Chennai,8550,23.5,1,Transshipment,1684.0
+R598,Felixstowe,Chennai,8379,21.6,0,Direct,1976.0
+R599,Felixstowe,Chennai,9063,27.7,2,Transshipment,1501.0
+R600,Rotterdam,Mumbai,7800,21.5,1,Transshipment,1610.0
+R601,Rotterdam,Mumbai,7644,19.8,0,Direct,1890.0
+R602,Rotterdam,Mumbai,8268,25.4,2,Transshipment,1435.0
+R603,Hamburg,Mumbai,7940,22.0,1,Transshipment,1656.0
+R604,Hamburg,Mumbai,7781,20.2,0,Direct,1944.0
+R605,Hamburg,Mumbai,8416,26.0,2,Transshipment,1476.0
+R606,Antwerp,Mumbai,7750,21.0,1,Transshipment,1592.0
+R607,Antwerp,Mumbai,7595,19.3,0,Direct,1868.0
+R608,Antwerp,Mumbai,8215,24.8,2,Transshipment,1419.0
+R609,Rotterdam,Mundra,7600,20.5,1,Transshipment,1564.0
+R610,Rotterdam,Mundra,7448,18.9,0,Direct,1836.0
+R611,Rotterdam,Mundra,8056,24.2,2,Transshipment,1394.0
+R612,Hamburg,Mundra,7750,21.0,1,Transshipment,1610.0
+R613,Hamburg,Mundra,7595,19.3,0,Direct,1890.0
+R614,Hamburg,Mundra,8215,24.8,2,Transshipment,1435.0
+R615,Rotterdam,Nhava Sheva,7820,21.5,1,Transshipment,1619.0
+R616,Rotterdam,Nhava Sheva,7664,19.8,0,Direct,1901.0
+R617,Rotterdam,Nhava Sheva,8289,25.4,2,Transshipment,1443.0
+R618,Hamburg,Nhava Sheva,7960,22.0,1,Transshipment,1665.0
+R619,Hamburg,Nhava Sheva,7801,20.2,0,Direct,1955.0
+R620,Hamburg,Nhava Sheva,8438,26.0,2,Transshipment,1484.0
+R621,Rotterdam,Visakhapatnam,8900,25.0,1,Transshipment,1766.0
+R622,Rotterdam,Visakhapatnam,8722,23.0,0,Direct,2074.0
+R623,Rotterdam,Visakhapatnam,9434,29.5,2,Transshipment,1574.0
+R624,Rotterdam,Kolkata,9150,26.0,1,Transshipment,1822.0
+R625,Rotterdam,Kolkata,8967,23.9,0,Direct,2138.0
+R626,Rotterdam,Kolkata,9699,30.7,2,Transshipment,1624.0
+R627,Rotterdam,Kochi,8100,22.5,1,Transshipment,1647.0
+R628,Rotterdam,Kochi,7938,20.7,0,Direct,1933.0
+R629,Rotterdam,Kochi,8586,26.5,2,Transshipment,1468.0
+R630,Genoa,Chennai,6950,19.0,1,Transshipment,1518.0
+R631,Genoa,Chennai,6811,17.5,0,Direct,1782.0
+R632,Genoa,Chennai,7367,22.4,2,Transshipment,1353.0
+R633,Valencia,Chennai,7350,20.5,1,Transshipment,1555.0
+R634,Valencia,Chennai,7203,18.9,0,Direct,1825.0
+R635,Valencia,Chennai,7791,24.2,2,Transshipment,1386.0
+R636,Genoa,Mumbai,6100,16.5,1,Transshipment,1426.0
+R637,Genoa,Mumbai,5978,15.2,0,Direct,1674.0
+R638,Genoa,Mumbai,6466,19.5,2,Transshipment,1271.0
+R639,Barcelona,Mumbai,6300,17.5,1,Transshipment,1463.0
+R640,Barcelona,Mumbai,6174,16.1,0,Direct,1717.0
+R641,Barcelona,Mumbai,6678,20.6,2,Transshipment,1304.0
+R642,Piraeus,Mundra,5400,15.0,1,Transshipment,1362.0
+R643,Piraeus,Mundra,5292,13.8,0,Direct,1598.0
+R644,Piraeus,Mundra,5724,17.7,2,Transshipment,1214.0
+R645,Marseille,Nhava Sheva,6450,18.0,1,Transshipment,1481.0
+R646,Marseille,Nhava Sheva,6321,16.6,0,Direct,1739.0
+R647,Marseille,Nhava Sheva,6837,21.2,2,Transshipment,1320.0
+R648,Jebel Ali,Chennai,2300,6.5,1,Transshipment,782.0
+R649,Jebel Ali,Chennai,2254,6.0,0,Direct,918.0
+R650,Jebel Ali,Chennai,2438,7.7,2,Transshipment,697.0
+R651,Jebel Ali,Mumbai,1070,3.5,1,Transshipment,570.0
+R652,Jebel Ali,Mumbai,1049,3.2,0,Direct,670.0
+R653,Jebel Ali,Mumbai,1134,4.1,2,Transshipment,508.0
+R654,Jebel Ali,Mundra,950,3.0,1,Transshipment,534.0
+R655,Jebel Ali,Mundra,931,2.8,0,Direct,626.0
+R656,Jebel Ali,Mundra,1007,3.5,2,Transshipment,476.0
+R657,Jebel Ali,Nhava Sheva,1080,3.5,1,Transshipment,580.0
+R658,Jebel Ali,Nhava Sheva,1058,3.2,0,Direct,680.0
+R659,Jebel Ali,Nhava Sheva,1145,4.1,2,Transshipment,517.0
+R660,Dammam,Nhava Sheva,1450,4.5,1,Transshipment,653.0
+R661,Dammam,Nhava Sheva,1421,4.1,0,Direct,767.0
+R662,Dammam,Nhava Sheva,1537,5.3,2,Transshipment,582.0
+R663,Salalah,Kochi,1600,4.8,1,Transshipment,635.0
+R664,Salalah,Kochi,1568,4.4,0,Direct,745.0
+R665,Salalah,Kochi,1696,5.7,2,Transshipment,566.0
+R666,Singapore,Chennai,1650,5.0,1,Transshipment,690.0
+R667,Singapore,Chennai,1617,4.6,0,Direct,810.0
+R668,Singapore,Chennai,1749,5.9,2,Transshipment,615.0
+R669,Singapore,Mumbai,2450,7.5,1,Transshipment,810.0
+R670,Singapore,Mumbai,2401,6.9,0,Direct,950.0
+R671,Singapore,Mumbai,2597,8.8,2,Transshipment,722.0
+R672,Singapore,Kolkata,1630,4.8,1,Transshipment,672.0
+R673,Singapore,Kolkata,1597,4.4,0,Direct,788.0
+R674,Singapore,Kolkata,1728,5.7,2,Transshipment,599.0
+R675,Port Klang,Chennai,1520,4.5,1,Transshipment,662.0
+R676,Port Klang,Chennai,1490,4.1,0,Direct,778.0
+R677,Port Klang,Chennai,1611,5.3,2,Transshipment,590.0
+R678,Shanghai,Chennai,4100,12.0,1,Transshipment,1150.0
+R679,Shanghai,Chennai,4018,11.0,0,Direct,1350.0
+R680,Shanghai,Chennai,4346,14.2,2,Transshipment,1025.0
+R681,Shanghai,Mumbai,4900,14.5,1,Transshipment,1270.0
+R682,Shanghai,Mumbai,4802,13.3,0,Direct,1490.0
+R683,Shanghai,Mumbai,5194,17.1,2,Transshipment,1132.0
+R684,Busan,Nhava Sheva,5100,15.0,1,Transshipment,1306.0
+R685,Busan,Nhava Sheva,4998,13.8,0,Direct,1534.0
+R686,Busan,Nhava Sheva,5406,17.7,2,Transshipment,1164.0
+R687,Tokyo,Mundra,5800,17.0,1,Transshipment,1426.0
+R688,Tokyo,Mundra,5684,15.6,0,Direct,1674.0
+R689,Tokyo,Mundra,6148,20.1,2,Transshipment,1271.0
+R690,New York/New Jersey,Chennai,9850,28.0,1,Transshipment,2254.0
+R691,New York/New Jersey,Chennai,9653,25.8,0,Direct,2646.0
+R692,New York/New Jersey,Chennai,10441,33.0,2,Transshipment,2009.0
+R693,New York/New Jersey,Mumbai,9050,25.5,1,Transshipment,2116.0
+R694,New York/New Jersey,Mumbai,8869,23.5,0,Direct,2484.0
+R695,New York/New Jersey,Mumbai,9593,30.1,2,Transshipment,1886.0
+R696,Savannah,Mundra,9300,26.5,1,Transshipment,2162.0
+R697,Savannah,Mundra,9114,24.4,0,Direct,2538.0
+R698,Savannah,Mundra,9858,31.3,2,Transshipment,1927.0
+R699,Houston,Nhava Sheva,10200,29.5,1,Transshipment,2346.0
+R700,Houston,Nhava Sheva,9996,27.1,0,Direct,2754.0
+R701,Houston,Nhava Sheva,10812,34.8,2,Transshipment,2091.0
+R702,Los Angeles,Chennai,11200,31.0,1,Transshipment,2530.0
+R703,Los Angeles,Chennai,10976,28.5,0,Direct,2970.0
+R704,Los Angeles,Chennai,11872,36.6,2,Transshipment,2255.0
+R705,Los Angeles,Mumbai,11900,33.0,1,Transshipment,2622.0
+R706,Los Angeles,Mumbai,11662,30.4,0,Direct,3078.0
+R707,Los Angeles,Mumbai,12614,38.9,2,Transshipment,2337.0
+R708,Rotterdam,Shanghai,10550,29.0,1,Transshipment,2024.0
+R709,Rotterdam,Shanghai,10339,26.7,0,Direct,2376.0
+R710,Rotterdam,Shanghai,11183,34.2,2,Transshipment,1804.0
+R711,Hamburg,Shanghai,10750,30.0,1,Transshipment,2070.0
+R712,Hamburg,Shanghai,10535,27.6,0,Direct,2430.0
+R713,Hamburg,Shanghai,11395,35.4,2,Transshipment,1845.0
+R714,Antwerp,Shanghai,10500,28.5,1,Transshipment,2006.0
+R715,Antwerp,Shanghai,10290,26.2,0,Direct,2354.0
+R716,Antwerp,Shanghai,11130,33.6,2,Transshipment,1788.0
+R717,Rotterdam,Ningbo,10450,28.5,1,Transshipment,2015.0
+R718,Rotterdam,Ningbo,10241,26.2,0,Direct,2365.0
+R719,Rotterdam,Ningbo,11077,33.6,2,Transshipment,1796.0
+R720,Hamburg,Ningbo,10650,29.5,1,Transshipment,2061.0
+R721,Hamburg,Ningbo,10437,27.1,0,Direct,2419.0
+R722,Hamburg,Ningbo,11289,34.8,2,Transshipment,1837.0
+R723,Rotterdam,Shenzhen,9950,27.0,1,Transshipment,1932.0
+R724,Rotterdam,Shenzhen,9751,24.8,0,Direct,2268.0
+R725,Rotterdam,Shenzhen,10547,31.9,2,Transshipment,1722.0
+R726,Rotterdam,Guangzhou,10050,27.5,1,Transshipment,1950.0
+R727,Rotterdam,Guangzhou,9849,25.3,0,Direct,2290.0
+R728,Rotterdam,Guangzhou,10653,32.4,2,Transshipment,1738.0
+R729,Rotterdam,Hong Kong,9850,26.5,1,Transshipment,1914.0
+R730,Rotterdam,Hong Kong,9653,24.4,0,Direct,2246.0
+R731,Rotterdam,Hong Kong,10441,31.3,2,Transshipment,1706.0
+R732,Hamburg,Hong Kong,10050,27.5,1,Transshipment,1960.0
+R733,Hamburg,Hong Kong,9849,25.3,0,Direct,2300.0
+R734,Hamburg,Hong Kong,10653,32.4,2,Transshipment,1747.0
+R735,Rotterdam,Busan,10900,30.0,1,Transshipment,2098.0
+R736,Rotterdam,Busan,10682,27.6,0,Direct,2462.0
+R737,Rotterdam,Busan,11554,35.4,2,Transshipment,1870.0
+R738,Rotterdam,Tokyo,11200,31.0,1,Transshipment,2162.0
+R739,Rotterdam,Tokyo,10976,28.5,0,Direct,2538.0
+R740,Rotterdam,Tokyo,11872,36.6,2,Transshipment,1927.0
+R741,Hamburg,Yokohama,11400,31.5,1,Transshipment,2199.0
+R742,Hamburg,Yokohama,11172,29.0,0,Direct,2581.0
+R743,Hamburg,Yokohama,12084,37.2,2,Transshipment,1960.0
+R744,Rotterdam,Kaohsiung,10100,27.5,1,Transshipment,1969.0
+R745,Rotterdam,Kaohsiung,9898,25.3,0,Direct,2311.0
+R746,Rotterdam,Kaohsiung,10706,32.4,2,Transshipment,1755.0
+R747,Los Angeles,Shanghai,5700,15.0,1,Transshipment,1518.0
+R748,Los Angeles,Shanghai,5586,13.8,0,Direct,1782.0
+R749,Los Angeles,Shanghai,6042,17.7,2,Transshipment,1353.0
+R750,Long Beach,Shanghai,5720,15.0,1,Transshipment,1527.0
+R751,Long Beach,Shanghai,5606,13.8,0,Direct,1793.0
+R752,Long Beach,Shanghai,6063,17.7,2,Transshipment,1361.0
+R753,Oakland,Shanghai,5550,14.5,1,Transshipment,1490.0
+R754,Oakland,Shanghai,5439,13.3,0,Direct,1750.0
+R755,Oakland,Shanghai,5883,17.1,2,Transshipment,1328.0
+R756,Seattle,Shanghai,5150,13.5,1,Transshipment,1454.0
+R757,Seattle,Shanghai,5047,12.4,0,Direct,1706.0
+R758,Seattle,Shanghai,5459,15.9,2,Transshipment,1296.0
+R759,Los Angeles,Ningbo,5650,14.8,1,Transshipment,1509.0
+R760,Los Angeles,Ningbo,5537,13.6,0,Direct,1771.0
+R761,Los Angeles,Ningbo,5989,17.5,2,Transshipment,1345.0
+R762,Los Angeles,Shenzhen,6350,16.5,1,Transshipment,1582.0
+R763,Los Angeles,Shenzhen,6223,15.2,0,Direct,1858.0
+R764,Los Angeles,Shenzhen,6731,19.5,2,Transshipment,1410.0
+R765,Los Angeles,Hong Kong,6400,16.8,1,Transshipment,1592.0
+R766,Los Angeles,Hong Kong,6272,15.5,0,Direct,1868.0
+R767,Los Angeles,Hong Kong,6784,19.8,2,Transshipment,1419.0
+R768,Los Angeles,Busan,5100,13.0,1,Transshipment,1398.0
+R769,Los Angeles,Busan,4998,12.0,0,Direct,1642.0
+R770,Los Angeles,Busan,5406,15.3,2,Transshipment,1246.0
+R771,Seattle,Busan,4600,12.0,1,Transshipment,1352.0
+R772,Seattle,Busan,4508,11.0,0,Direct,1588.0
+R773,Seattle,Busan,4876,14.2,2,Transshipment,1205.0
+R774,Los Angeles,Tokyo,4800,12.5,1,Transshipment,1371.0
+R775,Los Angeles,Tokyo,4704,11.5,0,Direct,1609.0
+R776,Los Angeles,Tokyo,5088,14.8,2,Transshipment,1222.0
+R777,Seattle,Tokyo,4300,11.2,1,Transshipment,1316.0
+R778,Seattle,Tokyo,4214,10.3,0,Direct,1544.0
+R779,Seattle,Tokyo,4558,13.2,2,Transshipment,1173.0
+R780,Oakland,Yokohama,4650,12.2,1,Transshipment,1343.0
+R781,Oakland,Yokohama,4557,11.2,0,Direct,1577.0
+R782,Oakland,Yokohama,4929,14.4,2,Transshipment,1197.0
+R783,Los Angeles,Kaohsiung,6200,16.2,1,Transshipment,1564.0
+R784,Los Angeles,Kaohsiung,6076,14.9,0,Direct,1836.0
+R785,Los Angeles,Kaohsiung,6572,19.1,2,Transshipment,1394.0
+R786,Los Angeles,Hai Phong,6950,18.0,1,Transshipment,1674.0
+R787,Los Angeles,Hai Phong,6811,16.6,0,Direct,1966.0
+R788,Los Angeles,Hai Phong,7367,21.2,2,Transshipment,1492.0
+R789,Los Angeles,Ho Chi Minh City,7200,19.0,1,Transshipment,1730.0
+R790,Los Angeles,Ho Chi Minh City,7056,17.5,0,Direct,2030.0
+R791,Los Angeles,Ho Chi Minh City,7632,22.4,2,Transshipment,1542.0
+R792,New York/New Jersey,Shanghai,10600,28.0,1,Transshipment,2392.0
+R793,New York/New Jersey,Shanghai,10388,25.8,0,Direct,2808.0
+R794,New York/New Jersey,Shanghai,11236,33.0,2,Transshipment,2132.0
+R795,Savannah,Shanghai,10300,27.0,1,Transshipment,2346.0
+R796,Savannah,Shanghai,10094,24.8,0,Direct,2754.0
+R797,Savannah,Shanghai,10918,31.9,2,Transshipment,2091.0
+R798,New York/New Jersey,Ningbo,10500,27.8,1,Transshipment,2374.0
+R799,New York/New Jersey,Ningbo,10290,25.6,0,Direct,2786.0
+R800,New York/New Jersey,Ningbo,11130,32.8,2,Transshipment,2116.0
+R801,Norfolk,Shenzhen,10800,28.5,1,Transshipment,2438.0
+R802,Norfolk,Shenzhen,10584,26.2,0,Direct,2862.0
+R803,Norfolk,Shenzhen,11448,33.6,2,Transshipment,2173.0
+R804,Charleston,Hong Kong,10400,27.2,1,Transshipment,2355.0
+R805,Charleston,Hong Kong,10192,25.0,0,Direct,2765.0
+R806,Charleston,Hong Kong,11024,32.1,2,Transshipment,2099.0
+R807,New York/New Jersey,Busan,10100,26.5,1,Transshipment,2300.0
+R808,New York/New Jersey,Busan,9898,24.4,0,Direct,2700.0
+R809,New York/New Jersey,Busan,10706,31.3,2,Transshipment,2050.0
+R810,Rotterdam,Singapore,8300,22.0,1,Transshipment,1638.0
+R811,Rotterdam,Singapore,8134,20.2,0,Direct,1922.0
+R812,Rotterdam,Singapore,8798,26.0,2,Transshipment,1460.0
+R813,Hamburg,Singapore,8500,23.0,1,Transshipment,1684.0
+R814,Hamburg,Singapore,8330,21.2,0,Direct,1976.0
+R815,Hamburg,Singapore,9010,27.1,2,Transshipment,1501.0
+R816,Antwerp,Singapore,8250,21.8,1,Transshipment,1619.0
+R817,Antwerp,Singapore,8085,20.1,0,Direct,1901.0
+R818,Antwerp,Singapore,8745,25.7,2,Transshipment,1443.0
+R819,Rotterdam,Port Klang,8150,21.5,1,Transshipment,1610.0
+R820,Rotterdam,Port Klang,7987,19.8,0,Direct,1890.0
+R821,Rotterdam,Port Klang,8639,25.4,2,Transshipment,1435.0
+R822,Rotterdam,Tanjung Pelepas,8280,22.0,1,Transshipment,1628.0
+R823,Rotterdam,Tanjung Pelepas,8114,20.2,0,Direct,1912.0
+R824,Rotterdam,Tanjung Pelepas,8777,26.0,2,Transshipment,1451.0
+R825,Rotterdam,Laem Chabang,8950,24.0,1,Transshipment,1739.0
+R826,Rotterdam,Laem Chabang,8771,22.1,0,Direct,2041.0
+R827,Rotterdam,Laem Chabang,9487,28.3,2,Transshipment,1550.0
+R828,Rotterdam,Jakarta,8700,23.5,1,Transshipment,1711.0
+R829,Rotterdam,Jakarta,8526,21.6,0,Direct,2009.0
+R830,Rotterdam,Jakarta,9222,27.7,2,Transshipment,1525.0
+R831,Rotterdam,Manila,9400,25.5,1,Transshipment,1822.0
+R832,Rotterdam,Manila,9212,23.5,0,Direct,2138.0
+R833,Rotterdam,Manila,9964,30.1,2,Transshipment,1624.0
+R834,Los Angeles,Singapore,7900,21.0,1,Transshipment,1794.0
+R835,Los Angeles,Singapore,7742,19.3,0,Direct,2106.0
+R836,Los Angeles,Singapore,8374,24.8,2,Transshipment,1599.0
+R837,New York/New Jersey,Singapore,10150,27.0,1,Transshipment,2282.0
+R838,New York/New Jersey,Singapore,9947,24.8,0,Direct,2678.0
+R839,New York/New Jersey,Singapore,10759,31.9,2,Transshipment,2034.0
+R840,Los Angeles,Port Klang,8100,21.5,1,Transshipment,1822.0
+R841,Los Angeles,Port Klang,7938,19.8,0,Direct,2138.0
+R842,Los Angeles,Port Klang,8586,25.4,2,Transshipment,1624.0
+R843,Los Angeles,Laem Chabang,7600,20.0,1,Transshipment,1766.0
+R844,Los Angeles,Laem Chabang,7448,18.4,0,Direct,2074.0
+R845,Los Angeles,Laem Chabang,8056,23.6,2,Transshipment,1574.0
+R846,Los Angeles,Jakarta,8300,22.0,1,Transshipment,1858.0
+R847,Los Angeles,Jakarta,8134,20.2,0,Direct,2182.0
+R848,Los Angeles,Jakarta,8798,26.0,2,Transshipment,1656.0
+R849,New York/New Jersey,Rotterdam,3450,9.5,1,Transshipment,1242.0
+R850,New York/New Jersey,Rotterdam,3381,8.7,0,Direct,1458.0
+R851,New York/New Jersey,Rotterdam,3657,11.2,2,Transshipment,1107.0
+R852,Savannah,Rotterdam,3850,10.5,1,Transshipment,1306.0
+R853,Savannah,Rotterdam,3773,9.7,0,Direct,1534.0
+R854,Savannah,Rotterdam,4081,12.4,2,Transshipment,1164.0
+R855,Houston,Rotterdam,4750,13.0,1,Transshipment,1426.0
+R856,Houston,Rotterdam,4655,12.0,0,Direct,1674.0
+R857,Houston,Rotterdam,5035,15.3,2,Transshipment,1271.0
+R858,Montreal,Rotterdam,3250,9.0,1,Transshipment,1214.0
+R859,Montreal,Rotterdam,3185,8.3,0,Direct,1426.0
+R860,Montreal,Rotterdam,3445,10.6,2,Transshipment,1082.0
+R861,New York/New Jersey,Hamburg,3650,10.0,1,Transshipment,1270.0
+R862,New York/New Jersey,Hamburg,3577,9.2,0,Direct,1490.0
+R863,New York/New Jersey,Hamburg,3869,11.8,2,Transshipment,1132.0
+R864,Savannah,Hamburg,4050,11.0,1,Transshipment,1334.0
+R865,Savannah,Hamburg,3969,10.1,0,Direct,1566.0
+R866,Savannah,Hamburg,4293,13.0,2,Transshipment,1189.0
+R867,New York/New Jersey,Antwerp,3400,9.2,1,Transshipment,1233.0
+R868,New York/New Jersey,Antwerp,3332,8.5,0,Direct,1447.0
+R869,New York/New Jersey,Antwerp,3604,10.9,2,Transshipment,1099.0
+R870,Norfolk,Antwerp,3550,9.8,1,Transshipment,1260.0
+R871,Norfolk,Antwerp,3479,9.0,0,Direct,1480.0
+R872,Norfolk,Antwerp,3763,11.6,2,Transshipment,1123.0
+R873,New York/New Jersey,Felixstowe,3350,9.0,1,Transshipment,1214.0
+R874,New York/New Jersey,Felixstowe,3283,8.3,0,Direct,1426.0
+R875,New York/New Jersey,Felixstowe,3551,10.6,2,Transshipment,1082.0
+R876,New York/New Jersey,Southampton,3200,8.8,1,Transshipment,1196.0
+R877,New York/New Jersey,Southampton,3136,8.1,0,Direct,1404.0
+R878,New York/New Jersey,Southampton,3392,10.4,2,Transshipment,1066.0
+R879,New York/New Jersey,Le Havre,3250,9.0,1,Transshipment,1205.0
+R880,New York/New Jersey,Le Havre,3185,8.3,0,Direct,1415.0
+R881,New York/New Jersey,Le Havre,3445,10.6,2,Transshipment,1074.0
+R882,New York/New Jersey,Bremerhaven,3600,9.8,1,Transshipment,1251.0
+R883,New York/New Jersey,Bremerhaven,3528,9.0,0,Direct,1469.0
+R884,New York/New Jersey,Bremerhaven,3816,11.6,2,Transshipment,1115.0
+R885,New York/New Jersey,Algeciras,3250,8.8,1,Transshipment,1187.0
+R886,New York/New Jersey,Algeciras,3185,8.1,0,Direct,1393.0
+R887,New York/New Jersey,Algeciras,3445,10.4,2,Transshipment,1058.0
+R888,New York/New Jersey,Valencia,3700,10.0,1,Transshipment,1260.0
+R889,New York/New Jersey,Valencia,3626,9.2,0,Direct,1480.0
+R890,New York/New Jersey,Valencia,3922,11.8,2,Transshipment,1123.0
+R891,New York/New Jersey,Genoa,4050,11.0,1,Transshipment,1306.0
+R892,New York/New Jersey,Genoa,3969,10.1,0,Direct,1534.0
+R893,New York/New Jersey,Genoa,4293,13.0,2,Transshipment,1164.0
+R894,Rotterdam,Jebel Ali,6400,17.5,1,Transshipment,1398.0
+R895,Rotterdam,Jebel Ali,6272,16.1,0,Direct,1642.0
+R896,Rotterdam,Jebel Ali,6784,20.6,2,Transshipment,1246.0
+R897,Hamburg,Jebel Ali,6600,18.0,1,Transshipment,1435.0
+R898,Hamburg,Jebel Ali,6468,16.6,0,Direct,1685.0
+R899,Hamburg,Jebel Ali,6996,21.2,2,Transshipment,1279.0
+R900,New York/New Jersey,Jebel Ali,7650,21.0,1,Transshipment,1886.0
+R901,New York/New Jersey,Jebel Ali,7497,19.3,0,Direct,2214.0
+R902,New York/New Jersey,Jebel Ali,8109,24.8,2,Transshipment,1681.0
+R903,Rotterdam,Khalifa Port,6450,17.8,1,Transshipment,1408.0
+R904,Rotterdam,Khalifa Port,6321,16.4,0,Direct,1652.0
+R905,Rotterdam,Khalifa Port,6837,21.0,2,Transshipment,1255.0
+R906,Rotterdam,Dammam,6700,18.5,1,Transshipment,1463.0
+R907,Rotterdam,Dammam,6566,17.0,0,Direct,1717.0
+R908,Rotterdam,Dammam,7102,21.8,2,Transshipment,1304.0
+R909,Rotterdam,Salalah,5450,14.8,1,Transshipment,1306.0
+R910,Rotterdam,Salalah,5341,13.6,0,Direct,1534.0
+R911,Rotterdam,Salalah,5777,17.5,2,Transshipment,1164.0
+R912,Rotterdam,Durban,7100,19.5,1,Transshipment,1582.0
+R913,Rotterdam,Durban,6958,17.9,0,Direct,1858.0
+R914,Rotterdam,Durban,7526,23.0,2,Transshipment,1410.0
+R915,Rotterdam,Cape Town,6100,16.5,1,Transshipment,1472.0
+R916,Rotterdam,Cape Town,5978,15.2,0,Direct,1728.0
+R917,Rotterdam,Cape Town,6466,19.5,2,Transshipment,1312.0
+R918,Rotterdam,Mombasa,6350,17.0,1,Transshipment,1509.0
+R919,Rotterdam,Mombasa,6223,15.6,0,Direct,1771.0
+R920,Rotterdam,Mombasa,6731,20.1,2,Transshipment,1345.0
+R921,Rotterdam,Tanger Med,1250,3.5,1,Transshipment,690.0
+R922,Rotterdam,Tanger Med,1225,3.2,0,Direct,810.0
+R923,Rotterdam,Tanger Med,1325,4.1,2,Transshipment,615.0
+R924,New York/New Jersey,Tanger Med,3150,8.5,1,Transshipment,1178.0
+R925,New York/New Jersey,Tanger Med,3087,7.8,0,Direct,1382.0
+R926,New York/New Jersey,Tanger Med,3339,10.0,2,Transshipment,1050.0
+R927,Rotterdam,Alexandria,3100,8.5,1,Transshipment,1086.0
+R928,Rotterdam,Alexandria,3038,7.8,0,Direct,1274.0
+R929,Rotterdam,Alexandria,3286,10.0,2,Transshipment,968.0
+R930,Rotterdam,Lagos,4350,12.0,1,Transshipment,1362.0
+R931,Rotterdam,Lagos,4263,11.0,0,Direct,1598.0
+R932,Rotterdam,Lagos,4611,14.2,2,Transshipment,1214.0
+R933,Rotterdam,Tema,4050,11.0,1,Transshipment,1316.0
+R934,Rotterdam,Tema,3969,10.1,0,Direct,1544.0
+R935,Rotterdam,Tema,4293,13.0,2,Transshipment,1173.0
+R936,Singapore,Durban,4600,12.5,1,Transshipment,1270.0
+R937,Singapore,Durban,4508,11.5,0,Direct,1490.0
+R938,Singapore,Durban,4876,14.8,2,Transshipment,1132.0
+R939,Jebel Ali,Mombasa,2100,5.8,1,Transshipment,782.0
+R940,Jebel Ali,Mombasa,2058,5.3,0,Direct,918.0
+R941,Jebel Ali,Mombasa,2226,6.8,2,Transshipment,697.0
+R942,Rotterdam,Santos,5550,15.0,1,Transshipment,1546.0
+R943,Rotterdam,Santos,5439,13.8,0,Direct,1814.0
+R944,Rotterdam,Santos,5883,17.7,2,Transshipment,1378.0
+R945,New York/New Jersey,Santos,4850,13.5,1,Transshipment,1463.0
+R946,New York/New Jersey,Santos,4753,12.4,0,Direct,1717.0
+R947,New York/New Jersey,Santos,5141,15.9,2,Transshipment,1304.0
+R948,Rotterdam,Buenos Aires,6350,17.5,1,Transshipment,1674.0
+R949,Rotterdam,Buenos Aires,6223,16.1,0,Direct,1966.0
+R950,Rotterdam,Buenos Aires,6731,20.6,2,Transshipment,1492.0
+R951,Rotterdam,Rio de Janeiro,5350,14.5,1,Transshipment,1509.0
+R952,Rotterdam,Rio de Janeiro,5243,13.3,0,Direct,1771.0
+R953,Rotterdam,Rio de Janeiro,5671,17.1,2,Transshipment,1345.0
+R954,Houston,Cartagena,1600,4.5,1,Transshipment,754.0
+R955,Houston,Cartagena,1568,4.1,0,Direct,886.0
+R956,Houston,Cartagena,1696,5.3,2,Transshipment,672.0
+R957,New York/New Jersey,Colon,2050,5.8,1,Transshipment,902.0
+R958,New York/New Jersey,Colon,2009,5.3,0,Direct,1058.0
+R959,New York/New Jersey,Colon,2173,6.8,2,Transshipment,804.0
+R960,Los Angeles,Callao,3700,10.2,1,Transshipment,1297.0
+R961,Los Angeles,Callao,3626,9.4,0,Direct,1523.0
+R962,Los Angeles,Callao,3922,12.0,2,Transshipment,1156.0
+R963,Los Angeles,Valparaiso,4800,13.0,1,Transshipment,1435.0
+R964,Los Angeles,Valparaiso,4704,12.0,0,Direct,1685.0
+R965,Los Angeles,Valparaiso,5088,15.3,2,Transshipment,1279.0
+R966,Singapore,Sydney,4400,12.0,1,Transshipment,1214.0
+R967,Singapore,Sydney,4312,11.0,0,Direct,1426.0
+R968,Singapore,Sydney,4664,14.2,2,Transshipment,1082.0
+R969,Los Angeles,Sydney,6500,17.5,1,Transshipment,1702.0
+R970,Los Angeles,Sydney,6370,16.1,0,Direct,1998.0
+R971,Los Angeles,Sydney,6890,20.6,2,Transshipment,1517.0
+R972,Singapore,Melbourne,4150,11.5,1,Transshipment,1187.0
+R973,Singapore,Melbourne,4067,10.6,0,Direct,1393.0
+R974,Singapore,Melbourne,4399,13.6,2,Transshipment,1058.0
+R975,Singapore,Brisbane,4200,11.6,1,Transshipment,1196.0
+R976,Singapore,Brisbane,4116,10.7,0,Direct,1404.0
+R977,Singapore,Brisbane,4452,13.7,2,Transshipment,1066.0
+R978,Singapore,Fremantle,2150,6.0,1,Transshipment,754.0
+R979,Singapore,Fremantle,2107,5.5,0,Direct,886.0
+R980,Singapore,Fremantle,2279,7.1,2,Transshipment,672.0
+R981,Los Angeles,Auckland,5650,15.0,1,Transshipment,1582.0
+R982,Los Angeles,Auckland,5537,13.8,0,Direct,1858.0
+R983,Los Angeles,Auckland,5989,17.7,2,Transshipment,1410.0
+R984,Rotterdam,Sydney,11950,33.0,1,Transshipment,2346.0
+R985,Rotterdam,Sydney,11711,30.4,0,Direct,2754.0
+R986,Rotterdam,Sydney,12667,38.9,2,Transshipment,2091.0
+R987,Singapore,Shanghai,2250,6.2,1,Transshipment,626.0
+R988,Singapore,Shanghai,2205,5.7,0,Direct,734.0
+R989,Singapore,Shanghai,2385,7.3,2,Transshipment,558.0
+R990,Busan,Shanghai,510,1.8,1,Transshipment,350.0
+R991,Busan,Shanghai,500,1.7,0,Direct,410.0
+R992,Busan,Shanghai,541,2.1,2,Transshipment,312.0
+R993,Tokyo,Shanghai,1050,3.2,1,Transshipment,478.0
+R994,Tokyo,Shanghai,1029,2.9,0,Direct,562.0
+R995,Tokyo,Shanghai,1113,3.8,2,Transshipment,426.0
+R996,Singapore,Shenzhen,1450,4.0,1,Transshipment,515.0
+R997,Singapore,Shenzhen,1421,3.7,0,Direct,605.0
+R998,Singapore,Shenzhen,1537,4.7,2,Transshipment,459.0
+R999,Singapore,Hong Kong,1440,4.0,1,Transshipment,506.0
+R1000,Singapore,Hong Kong,1411,3.7,0,Direct,594.0
+R1001,Singapore,Hong Kong,1526,4.7,2,Transshipment,451.0
+R1002,Tokyo,Busan,620,2.0,1,Transshipment,377.0
+R1003,Tokyo,Busan,608,1.8,0,Direct,443.0
+R1004,Tokyo,Busan,657,2.4,2,Transshipment,336.0
+R1005,Tokyo,Kaohsiung,1300,3.8,1,Transshipment,515.0
+R1006,Tokyo,Kaohsiung,1274,3.5,0,Direct,605.0
+R1007,Tokyo,Kaohsiung,1378,4.5,2,Transshipment,459.0
+R1008,Jakarta,Singapore,530,1.8,1,Transshipment,331.0
+R1009,Jakarta,Singapore,519,1.7,0,Direct,389.0
+R1010,Jakarta,Singapore,562,2.1,2,Transshipment,295.0
+R1011,Bangkok,Singapore,820,2.5,1,Transshipment,396.0
+R1012,Bangkok,Singapore,804,2.3,0,Direct,464.0
+R1013,Bangkok,Singapore,869,2.9,2,Transshipment,353.0
+R1014,Ho Chi Minh City,Singapore,630,2.0,1,Transshipment,359.0
+R1015,Ho Chi Minh City,Singapore,617,1.8,0,Direct,421.0
+R1016,Ho Chi Minh City,Singapore,668,2.4,2,Transshipment,320.0
+R1017,Manila,Singapore,1340,3.8,1,Transshipment,497.0
+R1018,Manila,Singapore,1313,3.5,0,Direct,583.0
+R1019,Manila,Singapore,1420,4.5,2,Transshipment,443.0
+R1020,Singapore,Colombo,1580,4.5,1,Transshipment,570.0
+R1021,Singapore,Colombo,1548,4.1,0,Direct,670.0
+R1022,Singapore,Colombo,1675,5.3,2,Transshipment,508.0
+R1023,Dammam,Jebel Ali,450,1.5,1,Transshipment,294.0
+R1024,Dammam,Jebel Ali,441,1.4,0,Direct,346.0
+R1025,Dammam,Jebel Ali,477,1.8,2,Transshipment,262.0

@@ -43,6 +43,7 @@ class UserResponse(UserBase):
     id: str
     role: str
     is_active: bool
+    welcome_completed: bool = False
     created_at: datetime
     updated_at: datetime
 

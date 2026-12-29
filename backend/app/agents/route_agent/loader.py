@@ -5,6 +5,7 @@ from typing import Optional, Dict, Any, List, Tuple
 from sqlalchemy.orm import Session, joinedload
 from app.core.config import settings
 from app.agents.route_agent.validator import validate_route_dataframe, DatasetValidationError
+from app.agents.route_agent.stop_import import parse_route_stops
 
 
 class RouteDatasetLoader:
@@ -114,6 +115,7 @@ class RouteDatasetLoader:
                                             "longitude": s.longitude,
                                             "is_verified": bool(s.is_verified),
                                             "source": s.source,
+                                            "details": s.details,
                                         }
                                         for s in sorted(r.stops, key=lambda x: x.sequence_order)
                                     ]
@@ -156,8 +158,16 @@ class RouteDatasetLoader:
         if not is_valid:
             raise DatasetValidationError("Route dataset validation failed", errors=errors)
 
+        stops_by_route_id = {}
+        if "route_stops_json" in raw_df.columns:
+            for _, row in raw_df.iterrows():
+                try:
+                    stops_by_route_id[str(row["route_id"]).strip()] = parse_route_stops(
+                        row["route_stops_json"], str(row["origin"]), str(row["destination"]), int(row["transshipments"]))
+                except (ValueError, TypeError) as exc:
+                    raise DatasetValidationError(f"Invalid route stops for {row['route_id']}: {exc}") from exc
         self._df = raw_df
-        self._stops_by_route_id = {}
+        self._stops_by_route_id = stops_by_route_id
         self._version = "v1.0 (local CSV)"
         self._dataset_id = None
         return self._df.copy()
@@ -175,6 +185,9 @@ class RouteDatasetLoader:
 
     def get_stops_for_route(self, route_id: str) -> List[Dict[str, Any]]:
         return list(self._stops_by_route_id.get(route_id.strip(), []))
+
+    def get_port_references(self) -> List[Dict[str, Any]]:
+        return [dict(stop) for stops in self._stops_by_route_id.values() for stop in stops]
 
     def get_version(self) -> str:
         return self._version

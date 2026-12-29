@@ -20,8 +20,9 @@ class RouteStopSchema(BaseModel):
     port_role: str  # ORIGIN | TRANSSHIPMENT | DESTINATION
     latitude: Optional[float] = None
     longitude: Optional[float] = None
-    is_verified: bool = True
-    source: str = "verified_port_catalog"
+    is_verified: bool = False
+    source: str = ""
+    details: Optional[Dict[str, Any]] = None
 
 
 class RouteCandidate(BaseModel):
@@ -48,7 +49,17 @@ class RouteCandidate(BaseModel):
     estimated_total_usd: float = 0.0
     origin_coords: Optional[List[float]] = None
     destination_coords: Optional[List[float]] = None
-    stops: List[RouteStopSchema] = []
+    origin_coordinate_source: Optional[str] = None
+    destination_coordinate_source: Optional[str] = None
+    origin_coordinate_status: Optional[str] = None
+    destination_coordinate_status: Optional[str] = None
+    snapshot_created_at: Optional[str] = None
+    geography_resolved_for_display: bool = False
+    stops: List[RouteStopSchema] = Field(default_factory=list)
+    sailing_geometry: Optional[List[List[float]]] = None  # WGS84 latitude, longitude pairs
+    geometry_source: Optional[str] = None
+    estimated_geometry: Optional[List[List[float]]] = None
+    estimated_geometry_source: Optional[str] = None
     has_verified_intermediate_stops: bool = False
     geometry_status: str = "ENDPOINTS_ONLY_UNVERIFIED_STOPS"
     geometry_notice: str = ""

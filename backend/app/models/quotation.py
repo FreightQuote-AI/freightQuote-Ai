@@ -1,7 +1,7 @@
 import uuid
 from enum import Enum
 from datetime import datetime, timezone, timedelta
-from sqlalchemy import Column, String, Float, DateTime, ForeignKey, Index, Integer, Numeric, Boolean, Text
+from sqlalchemy import Column, String, Float, DateTime, ForeignKey, Index, Integer, Numeric, Boolean, Text, JSON
 from sqlalchemy.orm import relationship
 from app.database.base import Base
 
@@ -27,9 +27,16 @@ class Quotation(Base):
     estimated_total_usd = Column(Float, nullable=False)
     transit_days = Column(Float, nullable=False, default=0.0)
     status = Column(String(32), nullable=False, default=QuotationStatus.GENERATED.value)
+    accepted_at = Column(DateTime(timezone=True), nullable=True)
+    decision_at = Column(DateTime(timezone=True), nullable=True)
+    rejection_reason = Column(Text, nullable=True)
+    route_snapshot_json = Column(JSON, nullable=True)
+    shipment_snapshot_json = Column(JSON, nullable=True)
+    weather_snapshot_json = Column(JSON, nullable=True)
+    weather_status = Column(String(32), nullable=False, default="WEATHER_ASSESSMENT_PENDING")
     currency = Column(String(8), nullable=False, default="USD")
     trade_off_explanation = Column(String(1024), nullable=True)
-    valid_until = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc) + timedelta(days=30), nullable=False)
+    valid_until = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc) + timedelta(days=30), nullable=True)
     created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
 
     # Module 2: Pricing, Margin & Currency Snapshots (Admin internal + Customer safe display)

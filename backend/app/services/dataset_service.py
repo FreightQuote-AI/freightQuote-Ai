@@ -3,7 +3,8 @@ import pandas as pd
 from typing import List, Tuple
 from sqlalchemy.orm import Session
 from fastapi import HTTPException, status, UploadFile
-from app.models.dataset import RouteDataset, DatasetRoute, DatasetStatus
+from app.models.dataset import RouteDataset, DatasetRoute, DatasetRouteStop, DatasetStatus
+from app.agents.route_agent.stop_import import parse_route_stops
 from app.models.user import User
 from app.agents.route_agent.validator import validate_route_dataframe
 from app.agents.route_agent.loader import RouteDatasetLoader
@@ -40,6 +41,15 @@ class DatasetService:
                 status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
                 detail=f"Dataset validation failed: {error_preview}",
             )
+
+        parsed_stops = {}
+        if "route_stops_json" in df.columns:
+            for _, row in df.iterrows():
+                try:
+                    parsed_stops[str(row["route_id"]).strip()] = parse_route_stops(
+                        row["route_stops_json"], str(row["origin"]), str(row["destination"]), int(row["transshipments"]))
+                except (ValueError, TypeError) as exc:
+                    raise HTTPException(status_code=422, detail=f"Route {row['route_id']}: {exc}") from exc
 
         # Determine next version
         datasets = db.query(RouteDataset).all()
@@ -78,15 +88,16 @@ class DatasetService:
                 transshipments=int(row["transshipments"]),
                 route_type=str(row["route_type"]).strip(),
                 base_freight_usd=float(row["base_freight_usd"]),
+                stops=[DatasetRouteStop(**stop) for stop in parsed_stops.get(str(row["route_id"]).strip(), [])],
             )
             routes_to_insert.append(r)
         
-        db.bulk_save_objects(routes_to_insert)
+        db.add_all(routes_to_insert)
         db.commit()
         db.refresh(new_dataset)
 
         # Update in-memory loader cache immediately
-        RouteDatasetLoader.update_dataset(df, version=new_version_str, dataset_id=new_dataset.id)
+        RouteDatasetLoader.get_instance().load_active_dataset(db=db, force_reload=True)
 
         AuditService.log(
             db=db,
@@ -123,23 +134,8 @@ class DatasetService:
         db.commit()
         db.refresh(target)
 
-        # Reconstruct DataFrame from DB rows to update memory loader
-        routes = db.query(DatasetRoute).filter(DatasetRoute.dataset_id == target.id).all()
-        data = [
-            {
-                "route_id": r.route_id,
-                "origin": r.origin,
-                "destination": r.destination,
-                "distance_nm": r.distance_nm,
-                "transit_days": r.transit_days,
-                "transshipments": r.transshipments,
-                "route_type": r.route_type,
-                "base_freight_usd": r.base_freight_usd,
-            }
-            for r in routes
-        ]
-        df = pd.DataFrame(data)
-        RouteDatasetLoader.update_dataset(df, version=target.version, dataset_id=target.id)
+        # Reload both route rows and their stop records.
+        RouteDatasetLoader.get_instance().load_active_dataset(db=db, force_reload=True)
 
         AuditService.log(
             db=db,

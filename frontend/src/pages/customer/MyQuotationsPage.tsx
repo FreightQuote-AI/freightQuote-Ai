@@ -4,7 +4,9 @@ import { Card } from '../../components/common/Card';
 import { Button } from '../../components/common/Button';
 import { Badge } from '../../components/common/Badge';
 import { Quotation } from '../../types';
+import { SharedMaritimeRouteMap } from '../../components/route_agent/SharedMaritimeRouteMap';
 import { FileText, Download, Anchor, CheckCircle2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 export const MyQuotationsPage: React.FC = () => {
   const [quotations, setQuotations] = useState<Quotation[]>([]);
@@ -41,9 +43,11 @@ export const MyQuotationsPage: React.FC = () => {
   };
 
   const handleRejectQuote = async (quote: Quotation) => {
+    const reason = window.prompt('Optional rejection reason (leave blank if you prefer).');
+    if (reason === null) return;
     setAcceptingId(quote.id);
     try {
-      await api.post(`/customer/quotations/${quote.id}/reject`);
+      await api.post(`/customer/quotations/${quote.id}/reject`, { reason });
       await fetchQuotes();
     } catch (err) {
       console.error('Failed to reject quotation', err);
@@ -77,13 +81,13 @@ export const MyQuotationsPage: React.FC = () => {
       <div className="border-b border-stonegrey-300 pb-5">
         <div className="flex items-center space-x-2 text-brass-700 text-xs font-mono font-bold uppercase tracking-widest mb-1">
           <Anchor className="w-3.5 h-3.5 text-brass-600" />
-          <span>COMMERCIAL TARIFF ARCHIVE</span>
+          <span>MY FREIGHT QUOTATIONS</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-extrabold text-harbor-900 tracking-tight">
           Freight Quotation Documents
         </h1>
         <p className="text-xs text-harbor-500 mt-1 font-mono">
-          Review final commercial quotes in your display currency with USD equivalents, route details, and official PDF export.
+          Review customer quotations in your display currency with saved route details and a downloadable PDF.
         </p>
       </div>
 
@@ -130,6 +134,7 @@ export const MyQuotationsPage: React.FC = () => {
                           {q.origin} &rarr; {q.destination}
                         </div>
                       )}
+                      <SharedMaritimeRouteMap snapshot={q.route_snapshot} />
                     </td>
                     <td className="py-3.5 px-3 text-center font-mono">
                       <div>{q.container_quantity} {q.container_type || 'TEU'}</div>
@@ -157,8 +162,11 @@ export const MyQuotationsPage: React.FC = () => {
                           Until {new Date(q.valid_until).toLocaleDateString()}
                         </div>
                       )}
+                      {q.decision_at && <div className="text-[10px] text-harbor-500">Decision {new Date(q.decision_at).toLocaleString()}</div>}
+                      {q.rejection_reason && <div className="max-w-48 whitespace-normal text-[10px] text-rose-700">Reason: {q.rejection_reason}</div>}
                     </td>
                     <td className="py-3.5 px-3 text-right space-x-1.5 whitespace-nowrap">
+                      <Link to={`/customer/quotations/${q.id}`} className="rounded border border-stonegrey-300 px-2 py-1.5 text-xs font-semibold text-harbor-800">Details</Link>
                       {(q.status === 'GENERATED' || q.status === 'ISSUED') && (
                         <>
                           <Button

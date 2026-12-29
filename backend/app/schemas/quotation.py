@@ -41,9 +41,13 @@ class QuotationCustomerResponse(BaseModel):
     shipment_id: str
     customer_id: str
     status: str
+    accepted_at: Optional[datetime] = None
+    decision_at: Optional[datetime] = None
+    rejection_reason: Optional[str] = None
     selected_route_id: str
     strategy_used: str
     origin: Optional[str] = None
+    origin_country: Optional[str] = None
     destination: Optional[str] = None
     distance_nm: Optional[float] = None
     transshipments: Optional[int] = None
@@ -51,6 +55,10 @@ class QuotationCustomerResponse(BaseModel):
     container_type: Optional[str] = None
     container_quantity: int
     cargo_weight_kg: Optional[float] = None
+    cargo_type: Optional[str] = None
+    cargo_description: Optional[str] = None
+    country_of_origin: Optional[str] = None
+    destination_country: Optional[str] = None
     weight_validation_status: Optional[str] = None
     transit_days: float
     estimated_total_usd: float
@@ -62,11 +70,17 @@ class QuotationCustomerResponse(BaseModel):
     exchange_rate_source: Optional[str] = None
     fx_data_status: Optional[str] = "USD_BASE"
     exchange_rate_timestamp: Optional[datetime] = None
+    fx_snapshot_timestamp: Optional[datetime] = None
     currency: str = "USD"
     trade_off_explanation: Optional[str] = None
     valid_until: Optional[datetime] = None
     created_at: datetime
     is_snapshot_locked: bool = False
+    route_snapshot: Optional[dict] = None
+    shipment_snapshot_available: bool = False
+    weather_status: str = "WEATHER_ASSESSMENT_PENDING"
+    weather_snapshot: Optional[dict] = None
+    pricing_provenance: Optional[str] = None
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -90,8 +104,12 @@ class QuotationAdminResponse(BaseModel):
     customer_email: Optional[str] = None
     customer_name: Optional[str] = None
     origin: Optional[str] = None
+    origin_country: Optional[str] = None
     destination: Optional[str] = None
     status: str
+    accepted_at: Optional[datetime] = None
+    decision_at: Optional[datetime] = None
+    rejection_reason: Optional[str] = None
     selected_route_id: str
     strategy_used: str
     container_quantity: int
@@ -116,11 +134,17 @@ class QuotationAdminResponse(BaseModel):
     exchange_rate_source: Optional[str] = None
     fx_data_status: Optional[str] = "USD_BASE"
     exchange_rate_timestamp: Optional[datetime] = None
+    fx_snapshot_timestamp: Optional[datetime] = None
+    pricing_provenance: Optional[str] = None
     weight_validation_status: Optional[str] = None
     pricing_explanation: Optional[str] = None
     trade_off_explanation: Optional[str] = None
     valid_until: Optional[datetime] = None
     created_at: datetime
     is_snapshot_locked: bool = False
+    route_snapshot: Optional[dict] = None
+    shipment_snapshot_available: bool = False
+    weather_status: str = "WEATHER_ASSESSMENT_PENDING"
+    weather_snapshot: Optional[dict] = None
 
     model_config = ConfigDict(from_attributes=True)

@@ -1,0 +1,293 @@
+origin,destination,route_records,reference_geometry_status,missing_reference_ports
+Alexandria,Rotterdam,4,MISSING_REFERENCE,Alexandria
+Algeciras,New York/New Jersey,4,MISSING_REFERENCE,Algeciras; New York/New Jersey
+Antwerp,Chennai,3,ESTIMATED,
+Antwerp,Mumbai,3,ESTIMATED,
+Antwerp,New York/New Jersey,4,MISSING_REFERENCE,New York/New Jersey
+Antwerp,Norfolk,4,MISSING_REFERENCE,Norfolk
+Antwerp,Shanghai,3,ESTIMATED,
+Antwerp,Singapore,3,MISSING_REFERENCE,Singapore
+Auckland,Los Angeles,4,MISSING_REFERENCE,Auckland
+Bangkok,Singapore,3,MISSING_REFERENCE,Bangkok; Singapore
+Barcelona,Mumbai,3,MISSING_REFERENCE,Barcelona
+Bremerhaven,New York/New Jersey,4,MISSING_REFERENCE,Bremerhaven; New York/New Jersey
+Brisbane,Singapore,4,MISSING_REFERENCE,Brisbane; Singapore
+Buenos Aires,Rotterdam,4,MISSING_REFERENCE,Buenos Aires
+Busan,Los Angeles,4,ESTIMATED,
+Busan,New York/New Jersey,4,MISSING_REFERENCE,New York/New Jersey
+Busan,Nhava Sheva,3,ESTIMATED,
+Busan,Rotterdam,4,ESTIMATED,
+Busan,Seattle,4,MISSING_REFERENCE,Seattle
+Busan,Shanghai,3,ESTIMATED,
+Busan,Tokyo,4,ESTIMATED,
+Callao,Los Angeles,4,MISSING_REFERENCE,Callao
+Cape Town,Rotterdam,4,MISSING_REFERENCE,Cape Town
+Cartagena,Houston,4,MISSING_REFERENCE,Cartagena; Houston
+Charleston,Hong Kong,3,MISSING_REFERENCE,Charleston
+Chennai,Antwerp,4,ESTIMATED,
+Chennai,Felixstowe,4,ESTIMATED,
+Chennai,Genoa,4,MISSING_REFERENCE,Genoa
+Chennai,Hamburg,4,ESTIMATED,
+Chennai,Jebel Ali,4,ESTIMATED,
+Chennai,Los Angeles,4,ESTIMATED,
+Chennai,New York/New Jersey,4,MISSING_REFERENCE,New York/New Jersey
+Chennai,Port Klang,4,ESTIMATED,
+Chennai,Rotterdam,6,ESTIMATED,
+Chennai,Shanghai,4,ESTIMATED,
+Chennai,Singapore,4,MISSING_REFERENCE,Singapore
+Chennai,Valencia,4,ESTIMATED,
+Colombo,Singapore,4,MISSING_REFERENCE,Singapore
+Colon,New York/New Jersey,4,MISSING_REFERENCE,Colon; New York/New Jersey
+Dammam,Jebel Ali,3,ESTIMATED,
+Dammam,Nhava Sheva,3,ESTIMATED,
+Dammam,Rotterdam,4,ESTIMATED,
+Durban,Rotterdam,4,ESTIMATED,
+Durban,Singapore,4,MISSING_REFERENCE,Singapore
+Felixstowe,Chennai,3,ESTIMATED,
+Felixstowe,New York/New Jersey,4,MISSING_REFERENCE,New York/New Jersey
+Fremantle,Singapore,4,MISSING_REFERENCE,Fremantle; Singapore
+Genoa,Chennai,3,MISSING_REFERENCE,Genoa
+Genoa,Mumbai,3,MISSING_REFERENCE,Genoa
+Genoa,New York/New Jersey,4,MISSING_REFERENCE,Genoa; New York/New Jersey
+Guangzhou,Rotterdam,4,MISSING_REFERENCE,Guangzhou
+Hai Phong,Los Angeles,4,MISSING_REFERENCE,Hai Phong
+Hamburg,Chennai,3,ESTIMATED,
+Hamburg,Hong Kong,3,ESTIMATED,
+Hamburg,Jebel Ali,3,ESTIMATED,
+Hamburg,Mumbai,3,ESTIMATED,
+Hamburg,Mundra,3,ESTIMATED,
+Hamburg,New York/New Jersey,4,MISSING_REFERENCE,New York/New Jersey
+Hamburg,Nhava Sheva,3,ESTIMATED,
+Hamburg,Ningbo,3,ESTIMATED,
+Hamburg,Savannah,4,ESTIMATED,
+Hamburg,Shanghai,3,ESTIMATED,
+Hamburg,Singapore,3,MISSING_REFERENCE,Singapore
+Hamburg,Yokohama,3,ESTIMATED,
+Ho Chi Minh City,Los Angeles,4,MISSING_REFERENCE,Ho Chi Minh City
+Ho Chi Minh City,Singapore,3,MISSING_REFERENCE,Ho Chi Minh City; Singapore
+Hong Kong,Charleston,4,MISSING_REFERENCE,Charleston
+Hong Kong,Hamburg,4,ESTIMATED,
+Hong Kong,Los Angeles,4,ESTIMATED,
+Hong Kong,Rotterdam,4,ESTIMATED,
+Hong Kong,Singapore,4,MISSING_REFERENCE,Singapore
+Houston,Cartagena,3,MISSING_REFERENCE,Houston; Cartagena
+Houston,Nhava Sheva,3,MISSING_REFERENCE,Houston
+Houston,Rotterdam,3,MISSING_REFERENCE,Houston
+Jakarta,Los Angeles,4,MISSING_REFERENCE,Jakarta
+Jakarta,Rotterdam,4,MISSING_REFERENCE,Jakarta
+Jakarta,Singapore,3,MISSING_REFERENCE,Jakarta; Singapore
+Jebel Ali,Chennai,3,ESTIMATED,
+Jebel Ali,Dammam,4,ESTIMATED,
+Jebel Ali,Hamburg,4,ESTIMATED,
+Jebel Ali,Mombasa,3,ESTIMATED,
+Jebel Ali,Mumbai,3,ESTIMATED,
+Jebel Ali,Mundra,3,ESTIMATED,
+Jebel Ali,New York/New Jersey,4,MISSING_REFERENCE,New York/New Jersey
+Jebel Ali,Nhava Sheva,3,ESTIMATED,
+Jebel Ali,Rotterdam,4,ESTIMATED,
+Kaohsiung,Los Angeles,4,MISSING_REFERENCE,Kaohsiung
+Kaohsiung,Rotterdam,4,MISSING_REFERENCE,Kaohsiung
+Kaohsiung,Tokyo,4,MISSING_REFERENCE,Kaohsiung
+Khalifa Port,Rotterdam,4,MISSING_REFERENCE,Khalifa Port
+Kochi,Rotterdam,4,ESTIMATED,
+Kochi,Salalah,4,MISSING_REFERENCE,Salalah
+Kolkata,Rotterdam,4,MISSING_REFERENCE,Kolkata
+Kolkata,Singapore,4,MISSING_REFERENCE,Kolkata; Singapore
+Laem Chabang,Los Angeles,4,ESTIMATED,
+Laem Chabang,Rotterdam,4,ESTIMATED,
+Lagos,Rotterdam,4,MISSING_REFERENCE,Lagos
+Le Havre,New York/New Jersey,4,MISSING_REFERENCE,Le Havre; New York/New Jersey
+Long Beach,Shanghai,3,MISSING_REFERENCE,Long Beach
+Los Angeles,Auckland,3,MISSING_REFERENCE,Auckland
+Los Angeles,Busan,3,ESTIMATED,
+Los Angeles,Callao,3,MISSING_REFERENCE,Callao
+Los Angeles,Chennai,3,ESTIMATED,
+Los Angeles,Hai Phong,3,MISSING_REFERENCE,Hai Phong
+Los Angeles,Ho Chi Minh City,3,MISSING_REFERENCE,Ho Chi Minh City
+Los Angeles,Hong Kong,3,ESTIMATED,
+Los Angeles,Jakarta,3,MISSING_REFERENCE,Jakarta
+Los Angeles,Kaohsiung,3,MISSING_REFERENCE,Kaohsiung
+Los Angeles,Laem Chabang,3,ESTIMATED,
+Los Angeles,Mumbai,3,ESTIMATED,
+Los Angeles,Ningbo,3,ESTIMATED,
+Los Angeles,Port Klang,3,ESTIMATED,
+Los Angeles,Shanghai,3,ESTIMATED,
+Los Angeles,Shenzhen,3,MISSING_REFERENCE,Shenzhen
+Los Angeles,Singapore,3,MISSING_REFERENCE,Singapore
+Los Angeles,Sydney,3,MISSING_REFERENCE,Sydney
+Los Angeles,Tokyo,3,ESTIMATED,
+Los Angeles,Valparaiso,3,MISSING_REFERENCE,Valparaiso
+Manila,Rotterdam,4,MISSING_REFERENCE,Manila
+Manila,Singapore,3,MISSING_REFERENCE,Manila; Singapore
+Marseille,Nhava Sheva,3,MISSING_REFERENCE,Marseille
+Melbourne,Singapore,4,MISSING_REFERENCE,Melbourne; Singapore
+Mombasa,Jebel Ali,4,ESTIMATED,
+Mombasa,Rotterdam,4,ESTIMATED,
+Montreal,Rotterdam,3,MISSING_REFERENCE,Montreal
+Mumbai,Antwerp,4,ESTIMATED,
+Mumbai,Barcelona,4,MISSING_REFERENCE,Barcelona
+Mumbai,Genoa,4,MISSING_REFERENCE,Genoa
+Mumbai,Hamburg,5,ESTIMATED,
+Mumbai,Jebel Ali,4,ESTIMATED,
+Mumbai,Los Angeles,4,ESTIMATED,
+Mumbai,New York/New Jersey,4,MISSING_REFERENCE,New York/New Jersey
+Mumbai,Rotterdam,4,ESTIMATED,
+Mumbai,Shanghai,4,ESTIMATED,
+Mumbai,Singapore,4,MISSING_REFERENCE,Singapore
+Mundra,Hamburg,4,ESTIMATED,
+Mundra,Jebel Ali,4,ESTIMATED,
+Mundra,Piraeus,4,MISSING_REFERENCE,Piraeus
+Mundra,Rotterdam,4,ESTIMATED,
+Mundra,Savannah,4,ESTIMATED,
+Mundra,Tokyo,4,ESTIMATED,
+New York/New Jersey,Algeciras,3,MISSING_REFERENCE,New York/New Jersey; Algeciras
+New York/New Jersey,Antwerp,3,MISSING_REFERENCE,New York/New Jersey
+New York/New Jersey,Bremerhaven,3,MISSING_REFERENCE,New York/New Jersey; Bremerhaven
+New York/New Jersey,Busan,3,MISSING_REFERENCE,New York/New Jersey
+New York/New Jersey,Chennai,3,MISSING_REFERENCE,New York/New Jersey
+New York/New Jersey,Colon,3,MISSING_REFERENCE,New York/New Jersey; Colon
+New York/New Jersey,Felixstowe,3,MISSING_REFERENCE,New York/New Jersey
+New York/New Jersey,Genoa,3,MISSING_REFERENCE,New York/New Jersey; Genoa
+New York/New Jersey,Hamburg,3,MISSING_REFERENCE,New York/New Jersey
+New York/New Jersey,Jebel Ali,3,MISSING_REFERENCE,New York/New Jersey
+New York/New Jersey,Le Havre,3,MISSING_REFERENCE,New York/New Jersey; Le Havre
+New York/New Jersey,Mumbai,3,MISSING_REFERENCE,New York/New Jersey
+New York/New Jersey,Ningbo,3,MISSING_REFERENCE,New York/New Jersey
+New York/New Jersey,Rotterdam,3,MISSING_REFERENCE,New York/New Jersey
+New York/New Jersey,Santos,3,MISSING_REFERENCE,New York/New Jersey
+New York/New Jersey,Shanghai,3,MISSING_REFERENCE,New York/New Jersey
+New York/New Jersey,Singapore,3,MISSING_REFERENCE,New York/New Jersey; Singapore
+New York/New Jersey,Southampton,3,MISSING_REFERENCE,New York/New Jersey
+New York/New Jersey,Tanger Med,3,MISSING_REFERENCE,New York/New Jersey; Tanger Med
+New York/New Jersey,Valencia,3,MISSING_REFERENCE,New York/New Jersey
+Nhava Sheva,Busan,4,ESTIMATED,
+Nhava Sheva,Dammam,4,ESTIMATED,
+Nhava Sheva,Hamburg,4,ESTIMATED,
+Nhava Sheva,Houston,4,MISSING_REFERENCE,Houston
+Nhava Sheva,Jebel Ali,4,ESTIMATED,
+Nhava Sheva,Marseille,4,MISSING_REFERENCE,Marseille
+Nhava Sheva,Rotterdam,4,ESTIMATED,
+Ningbo,Hamburg,4,ESTIMATED,
+Ningbo,Los Angeles,4,ESTIMATED,
+Ningbo,New York/New Jersey,4,MISSING_REFERENCE,New York/New Jersey
+Ningbo,Rotterdam,4,ESTIMATED,
+Norfolk,Antwerp,3,MISSING_REFERENCE,Norfolk
+Norfolk,Shenzhen,3,MISSING_REFERENCE,Norfolk; Shenzhen
+Oakland,Shanghai,3,MISSING_REFERENCE,Oakland
+Oakland,Yokohama,3,MISSING_REFERENCE,Oakland
+Piraeus,Mundra,3,MISSING_REFERENCE,Piraeus
+Port Klang,Chennai,3,ESTIMATED,
+Port Klang,Los Angeles,4,ESTIMATED,
+Port Klang,Rotterdam,4,ESTIMATED,
+Rio de Janeiro,Rotterdam,4,MISSING_REFERENCE,Rio de Janeiro
+Rotterdam,Alexandria,3,MISSING_REFERENCE,Alexandria
+Rotterdam,Buenos Aires,3,MISSING_REFERENCE,Buenos Aires
+Rotterdam,Busan,3,ESTIMATED,
+Rotterdam,Cape Town,3,MISSING_REFERENCE,Cape Town
+Rotterdam,Chennai,3,ESTIMATED,
+Rotterdam,Dammam,3,ESTIMATED,
+Rotterdam,Durban,3,ESTIMATED,
+Rotterdam,Guangzhou,3,MISSING_REFERENCE,Guangzhou
+Rotterdam,Hong Kong,3,ESTIMATED,
+Rotterdam,Houston,4,MISSING_REFERENCE,Houston
+Rotterdam,Jakarta,3,MISSING_REFERENCE,Jakarta
+Rotterdam,Jebel Ali,3,ESTIMATED,
+Rotterdam,Kaohsiung,3,MISSING_REFERENCE,Kaohsiung
+Rotterdam,Khalifa Port,3,MISSING_REFERENCE,Khalifa Port
+Rotterdam,Kochi,3,ESTIMATED,
+Rotterdam,Kolkata,3,MISSING_REFERENCE,Kolkata
+Rotterdam,Laem Chabang,3,ESTIMATED,
+Rotterdam,Lagos,3,MISSING_REFERENCE,Lagos
+Rotterdam,Manila,3,MISSING_REFERENCE,Manila
+Rotterdam,Mombasa,3,ESTIMATED,
+Rotterdam,Montreal,4,MISSING_REFERENCE,Montreal
+Rotterdam,Mumbai,3,ESTIMATED,
+Rotterdam,Mundra,3,ESTIMATED,
+Rotterdam,New York/New Jersey,4,MISSING_REFERENCE,New York/New Jersey
+Rotterdam,Nhava Sheva,3,ESTIMATED,
+Rotterdam,Ningbo,3,ESTIMATED,
+Rotterdam,Port Klang,3,ESTIMATED,
+Rotterdam,Rio de Janeiro,3,MISSING_REFERENCE,Rio de Janeiro
+Rotterdam,Salalah,3,MISSING_REFERENCE,Salalah
+Rotterdam,Santos,3,ESTIMATED,
+Rotterdam,Savannah,4,ESTIMATED,
+Rotterdam,Shanghai,3,ESTIMATED,
+Rotterdam,Shenzhen,3,MISSING_REFERENCE,Shenzhen
+Rotterdam,Singapore,3,MISSING_REFERENCE,Singapore
+Rotterdam,Sydney,3,MISSING_REFERENCE,Sydney
+Rotterdam,Tanger Med,3,MISSING_REFERENCE,Tanger Med
+Rotterdam,Tanjung Pelepas,3,MISSING_REFERENCE,Tanjung Pelepas
+Rotterdam,Tema,3,MISSING_REFERENCE,Tema
+Rotterdam,Tokyo,3,ESTIMATED,
+Rotterdam,Visakhapatnam,3,MISSING_REFERENCE,Visakhapatnam
+Salalah,Kochi,3,MISSING_REFERENCE,Salalah
+Salalah,Rotterdam,4,MISSING_REFERENCE,Salalah
+Santos,New York/New Jersey,4,MISSING_REFERENCE,New York/New Jersey
+Santos,Rotterdam,4,ESTIMATED,
+Savannah,Hamburg,3,ESTIMATED,
+Savannah,Mundra,3,ESTIMATED,
+Savannah,Rotterdam,3,ESTIMATED,
+Savannah,Shanghai,3,ESTIMATED,
+Seattle,Busan,3,MISSING_REFERENCE,Seattle
+Seattle,Shanghai,3,MISSING_REFERENCE,Seattle
+Seattle,Tokyo,3,MISSING_REFERENCE,Seattle
+Shanghai,Antwerp,4,ESTIMATED,
+Shanghai,Busan,4,ESTIMATED,
+Shanghai,Chennai,3,ESTIMATED,
+Shanghai,Hamburg,4,ESTIMATED,
+Shanghai,Long Beach,4,MISSING_REFERENCE,Long Beach
+Shanghai,Los Angeles,4,ESTIMATED,
+Shanghai,Mumbai,3,ESTIMATED,
+Shanghai,New York/New Jersey,4,MISSING_REFERENCE,New York/New Jersey
+Shanghai,Oakland,4,MISSING_REFERENCE,Oakland
+Shanghai,Rotterdam,4,ESTIMATED,
+Shanghai,Savannah,4,ESTIMATED,
+Shanghai,Seattle,4,MISSING_REFERENCE,Seattle
+Shanghai,Singapore,4,MISSING_REFERENCE,Singapore
+Shanghai,Tokyo,4,ESTIMATED,
+Shenzhen,Los Angeles,4,MISSING_REFERENCE,Shenzhen
+Shenzhen,Norfolk,4,MISSING_REFERENCE,Shenzhen; Norfolk
+Shenzhen,Rotterdam,4,MISSING_REFERENCE,Shenzhen
+Shenzhen,Singapore,4,MISSING_REFERENCE,Shenzhen; Singapore
+Singapore,Antwerp,4,MISSING_REFERENCE,Singapore
+Singapore,Bangkok,4,MISSING_REFERENCE,Singapore; Bangkok
+Singapore,Brisbane,3,MISSING_REFERENCE,Singapore; Brisbane
+Singapore,Chennai,3,MISSING_REFERENCE,Singapore
+Singapore,Colombo,3,MISSING_REFERENCE,Singapore
+Singapore,Durban,3,MISSING_REFERENCE,Singapore
+Singapore,Fremantle,3,MISSING_REFERENCE,Singapore; Fremantle
+Singapore,Hamburg,4,MISSING_REFERENCE,Singapore
+Singapore,Ho Chi Minh City,4,MISSING_REFERENCE,Singapore; Ho Chi Minh City
+Singapore,Hong Kong,3,MISSING_REFERENCE,Singapore
+Singapore,Jakarta,4,MISSING_REFERENCE,Singapore; Jakarta
+Singapore,Kolkata,3,MISSING_REFERENCE,Singapore; Kolkata
+Singapore,Los Angeles,4,MISSING_REFERENCE,Singapore
+Singapore,Manila,4,MISSING_REFERENCE,Singapore; Manila
+Singapore,Melbourne,3,MISSING_REFERENCE,Singapore; Melbourne
+Singapore,Mumbai,3,MISSING_REFERENCE,Singapore
+Singapore,New York/New Jersey,4,MISSING_REFERENCE,Singapore; New York/New Jersey
+Singapore,Rotterdam,4,MISSING_REFERENCE,Singapore
+Singapore,Shanghai,3,MISSING_REFERENCE,Singapore
+Singapore,Shenzhen,3,MISSING_REFERENCE,Singapore; Shenzhen
+Singapore,Sydney,3,MISSING_REFERENCE,Singapore; Sydney
+Southampton,New York/New Jersey,4,MISSING_REFERENCE,New York/New Jersey
+Sydney,Los Angeles,4,MISSING_REFERENCE,Sydney
+Sydney,Rotterdam,4,MISSING_REFERENCE,Sydney
+Sydney,Singapore,4,MISSING_REFERENCE,Sydney; Singapore
+Tanger Med,New York/New Jersey,4,MISSING_REFERENCE,Tanger Med; New York/New Jersey
+Tanger Med,Rotterdam,4,MISSING_REFERENCE,Tanger Med
+Tanjung Pelepas,Rotterdam,4,MISSING_REFERENCE,Tanjung Pelepas
+Tema,Rotterdam,4,MISSING_REFERENCE,Tema
+Tokyo,Busan,3,ESTIMATED,
+Tokyo,Kaohsiung,3,MISSING_REFERENCE,Kaohsiung
+Tokyo,Los Angeles,4,ESTIMATED,
+Tokyo,Mundra,3,ESTIMATED,
+Tokyo,Rotterdam,4,ESTIMATED,
+Tokyo,Seattle,4,MISSING_REFERENCE,Seattle
+Tokyo,Shanghai,3,ESTIMATED,
+Valencia,Chennai,3,ESTIMATED,
+Valencia,New York/New Jersey,4,MISSING_REFERENCE,New York/New Jersey
+Valparaiso,Los Angeles,4,MISSING_REFERENCE,Valparaiso
+Visakhapatnam,Rotterdam,4,MISSING_REFERENCE,Visakhapatnam
+Yokohama,Hamburg,4,ESTIMATED,
+Yokohama,Oakland,4,MISSING_REFERENCE,Oakland

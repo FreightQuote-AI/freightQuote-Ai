@@ -1,6 +1,6 @@
 import React from 'react';
 import { RouteCandidate } from '../../types';
-import { DollarSign, Clock, Scale, ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { DollarSign, Clock, Scale, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { Button } from '../common/Button';
 
 interface RecommendationCardProps {
@@ -56,7 +56,6 @@ export const RecommendationCard: React.FC<RecommendationCardProps> = ({
   }[category];
 
   const Icon = badgeConfig.icon;
-  const totalCost = candidate.estimated_total_usd || (candidate.base_freight_usd * containerQuantity);
 
   return (
     <div
@@ -88,12 +87,11 @@ export const RecommendationCard: React.FC<RecommendationCardProps> = ({
         <div className="mb-4">
           <div className="flex items-baseline space-x-1.5">
             <span className="text-2xl font-black text-harbor-900 tracking-tight font-sans">
-              ${totalCost.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+              Quote on request
             </span>
-            <span className="text-xs text-harbor-500 font-mono font-semibold">USD</span>
           </div>
           <div className="text-xs text-harbor-500 mt-0.5 font-mono">
-            ${candidate.base_freight_usd.toLocaleString('en-US')} / container &bull; {containerQuantity} Unit(s)
+            {containerQuantity} container(s)
           </div>
         </div>
 

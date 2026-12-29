@@ -214,6 +214,11 @@ class CurrencyService:
             resp.raise_for_status()
             data: Dict[str, Any] = resp.json()
 
+            if not isinstance(data, dict) or data.get("result", "success") != "success":
+                raise ExchangeRateProviderError("Exchange rate provider reported failure.")
+            base = data.get("base_code") or data.get("base")
+            if base and str(base).upper() != "USD":
+                raise ExchangeRateProviderError("Exchange rate provider returned a non-USD base.")
             raw_rates = data.get("rates") or data.get("conversion_rates")
             if not isinstance(raw_rates, dict) or not raw_rates:
                 raise ExchangeRateProviderError("Exchange rate provider response contained no rate map.")
@@ -222,11 +227,13 @@ class CurrencyService:
             for code, val in raw_rates.items():
                 try:
                     dec_val = Decimal(str(val))
-                    if dec_val > Decimal("0"):
+                    if dec_val.is_finite() and dec_val > Decimal("0"):
                         parsed_rates[str(code).upper()] = dec_val
                 except Exception:
                     continue
 
+            if not parsed_rates or ("USD" in parsed_rates and parsed_rates["USD"] != Decimal("1")):
+                raise ExchangeRateProviderError("Exchange rate provider returned invalid rates.")
             parsed_rates["USD"] = Decimal("1.0")
             source_name = f"Live FX Provider ({settings.EXCHANGE_RATE_API_URL.split('/')[2]})"
             ttl = max(60, int(settings.EXCHANGE_RATE_CACHE_TTL_SECONDS))
@@ -328,6 +335,9 @@ class CurrencyService:
             else:
                 rate, source, ts, is_stale, fx_status, age_sec = cls.get_rate_for_currency(code)
 
+            rate = rate.quantize(Decimal("0.000001"), rounding=ROUND_HALF_UP)
+            if rate <= 0:
+                raise ExchangeRateProviderError("Exchange rate is below supported precision.")
             decimals = CURRENCY_DECIMALS.get(code, 2)
             quant = Decimal("1") if decimals == 0 else Decimal("0.01")
             converted = (orig_usd * rate).quantize(quant, rounding=ROUND_HALF_UP)
@@ -362,5 +372,5 @@ class CurrencyService:
                 fx_data_status="USD_FALLBACK",
                 exchange_rate_timestamp=now,
                 is_fallback_usd=True,
-                warning_message=f"Exchange rate unavailable for {code}: {exc}. Displaying original USD quotation.",
+                warning_message=f"Exchange rate unavailable for {code}. Displaying the original USD quotation.",
             )

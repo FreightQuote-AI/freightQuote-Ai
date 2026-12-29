@@ -5,6 +5,7 @@ import { feature } from 'topojson-client';
 import type { Topology } from 'topojson-specification';
 import countriesAtlas from 'world-atlas/countries-110m.json';
 import { RouteCandidate, RouteStop } from '../../types';
+import { getMapStops, verifiedStop, verifiedSailingGeometry, estimatedSailingGeometry, schematicConnection, transferLabel, unwrapTrack, alignLongitude } from './routeMapData';
 import { Button } from '../common/Button';
 import { Anchor, Navigation, Eye, AlertTriangle, Maximize2, MapPin, Loader2 } from 'lucide-react';
 
@@ -18,88 +19,6 @@ interface MaritimeMapProps {
   loading?: boolean;
   error?: string | null;
 }
-
-// Verified fallback catalog matching backend PORT_COORDINATES [lat, lng]
-const VERIFIED_PORT_COORDINATES: Record<string, [number, number]> = {
-  Chennai: [13.08, 80.27],
-  Singapore: [1.29, 103.82],
-  Rotterdam: [51.92, 4.48],
-  Mumbai: [18.95, 72.85],
-  Hamburg: [53.55, 9.99],
-  Shanghai: [31.23, 121.47],
-  'Los Angeles': [33.74, -118.24],
-  Dubai: [25.2, 55.27],
-  'Jebel Ali': [25.01, 55.06],
-  Antwerp: [51.22, 4.4],
-  Busan: [35.18, 129.07],
-  'Port Klang': [3.0, 101.4],
-  Colombo: [6.93, 79.86],
-  Santos: [-23.96, -46.33],
-  'New York': [40.71, -74.0],
-  'New York/New Jersey': [40.71, -74.0],
-  Genoa: [44.41, 8.93],
-  Tokyo: [35.68, 139.69],
-  'Hong Kong': [22.31, 114.16],
-  Felixstowe: [51.96, 1.35],
-  Ningbo: [29.87, 121.55],
-  Valencia: [39.46, -0.37],
-  Barcelona: [41.38, 2.17],
-  Qingdao: [36.06, 120.38],
-  Vancouver: [49.28, -123.12],
-  Sydney: [-33.86, 151.2],
-  Alexandria: [31.2, 29.91],
-  Jeddah: [21.48, 39.19],
-  'Tanger Med': [35.89, -5.5],
-  Tangier: [35.75, -5.8],
-  Algeciras: [36.14, -5.45],
-  Kaohsiung: [22.62, 120.3],
-  'Tanjung Pelepas': [1.36, 103.55],
-  'Nhava Sheva': [18.95, 72.95],
-  Mundra: [22.84, 69.71],
-  Kochi: [9.96, 76.27],
-  Kolkata: [22.54, 88.31],
-  Visakhapatnam: [17.69, 83.29],
-  'Long Beach': [33.75, -118.22],
-  Oakland: [37.8, -122.28],
-  Seattle: [47.6, -122.33],
-  Savannah: [32.08, -81.09],
-  Charleston: [32.78, -79.93],
-  Norfolk: [36.85, -76.29],
-  Houston: [29.76, -95.36],
-  Piraeus: [37.94, 23.64],
-  'Le Havre': [49.49, 0.11],
-  Marseille: [43.3, 5.37],
-  Bremerhaven: [53.54, 8.58],
-  Southampton: [50.9, -1.4],
-  Shenzhen: [22.54, 114.05],
-  Guangzhou: [23.13, 113.26],
-  Manila: [14.6, 120.97],
-  Jakarta: [-6.1, 106.88],
-  Bangkok: [13.76, 100.5],
-  'Laem Chabang': [13.08, 100.89],
-  'Hai Phong': [20.84, 106.68],
-  'Ho Chi Minh City': [10.78, 106.7],
-  Yokohama: [35.44, 139.64],
-  Melbourne: [-37.81, 144.96],
-  Brisbane: [-27.47, 153.03],
-  Fremantle: [-32.05, 115.74],
-  Auckland: [-36.85, 174.76],
-  Durban: [-29.86, 31.02],
-  'Cape Town': [-33.92, 18.42],
-  Mombasa: [-4.04, 39.67],
-  Lagos: [6.45, 3.4],
-  Tema: [5.67, -0.02],
-  Dammam: [26.43, 50.1],
-  Salalah: [17.02, 54.09],
-  'Khalifa Port': [24.78, 54.65],
-  'Buenos Aires': [-34.6, -58.38],
-  'Rio de Janeiro': [-22.91, -43.17],
-  Callao: [-12.06, -77.15],
-  Valparaiso: [-33.05, -71.62],
-  Cartagena: [10.39, -75.48],
-  Colon: [9.36, -79.9],
-  Montreal: [45.5, -73.57],
-};
 
 function buildWorldGeoJson() {
   const topology = countriesAtlas as unknown as Topology<{ countries: import('topojson-specification').GeometryCollection }>;
@@ -116,6 +35,8 @@ export const MaritimeMap: React.FC<MaritimeMapProps> = ({
   loading = false,
   error = null,
 }) => {
+  // Selection is controlled by the surrounding route list.
+  void onSelectRoute;
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapInstanceRef = useRef<L.Map | null>(null);
   const routeLayerRef = useRef<L.LayerGroup | null>(null);
@@ -124,54 +45,17 @@ export const MaritimeMap: React.FC<MaritimeMapProps> = ({
   const [activeStop, setActiveStop] = useState<RouteStop | null>(null);
 
   const activeCandidate = useMemo(
-    () => candidates.find((c) => c.route_id === selectedRouteId) || candidates[0] || null,
+    () => selectedRouteId ? candidates.find((c) => c.route_id === selectedRouteId) || null : candidates[0] || null,
     [candidates, selectedRouteId]
   );
 
-  // Derive verified stops strictly from candidate data or verified port dictionary (no fabricated waypoints)
-  const resolvedStops: RouteStop[] = useMemo(() => {
-    if (!activeCandidate) return [];
-    if (activeCandidate.stops && activeCandidate.stops.length >= 2) {
-      return [...activeCandidate.stops].sort((a, b) => a.sequence_order - b.sequence_order);
-    }
-    const oCoords = activeCandidate.origin_coords || VERIFIED_PORT_COORDINATES[activeCandidate.origin] || null;
-    const dCoords = activeCandidate.destination_coords || VERIFIED_PORT_COORDINATES[activeCandidate.destination] || null;
-    const list: RouteStop[] = [];
-    if (oCoords) {
-      list.push({
-        sequence_order: 1,
-        port_name: activeCandidate.origin,
-        port_role: 'ORIGIN',
-        latitude: oCoords[0],
-        longitude: oCoords[1],
-        is_verified: true,
-        source: 'verified_port_catalog',
-      });
-    }
-    if (dCoords) {
-      list.push({
-        sequence_order: 2,
-        port_name: activeCandidate.destination,
-        port_role: 'DESTINATION',
-        latitude: dCoords[0],
-        longitude: dCoords[1],
-        is_verified: true,
-        source: 'verified_port_catalog',
-      });
-    }
-    return list;
-  }, [activeCandidate]);
+  const resolvedStops = useMemo(() => activeCandidate ? getMapStops(activeCandidate) : [], [activeCandidate]);
+  const coordsMissing = !resolvedStops.some(verifiedStop);
+  const mapVisible = !loading && !error && !!activeCandidate && !coordsMissing;
 
-  const coordsMissing = useMemo(() => {
-    if (!activeCandidate) return false;
-    const hasOrig = resolvedStops.some((s) => s.port_role === 'ORIGIN' && s.latitude != null && s.longitude != null);
-    const hasDest = resolvedStops.some((s) => s.port_role === 'DESTINATION' && s.latitude != null && s.longitude != null);
-    return !hasOrig || !hasDest;
-  }, [activeCandidate, resolvedStops]);
-
-  // Initialize Leaflet Map once with real world coastlines & country land geometry
+  // Initialize Leaflet when its container is mounted.
   useEffect(() => {
-    if (!mapContainerRef.current || mapInstanceRef.current) return;
+    if (!mapVisible || !mapContainerRef.current || mapInstanceRef.current) return;
 
     const map = L.map(mapContainerRef.current, {
       center: [20, 45],
@@ -186,15 +70,13 @@ export const MaritimeMap: React.FC<MaritimeMapProps> = ({
     // Offline-safe verified Natural Earth 110m coastlines / continents GeoJSON layer
     try {
       const worldGeo = buildWorldGeoJson();
-      L.geoJSON(worldGeo, {
-        style: {
-          fillColor: '#EBE7DC',
-          fillOpacity: 1,
-          color: '#9BA8B4',
-          weight: 0.75,
-        },
-        interactive: false,
-      }).addTo(map);
+      for (const offset of [0, -360, 360]) {
+        L.geoJSON(worldGeo, {
+          style: { fillColor: '#EBE7DC', fillOpacity: 1, color: '#9BA8B4', weight: 0.75 },
+          interactive: false,
+          coordsToLatLng: ([lon, lat]) => L.latLng(lat, lon + offset),
+        }).addTo(map);
+      }
     } catch {
       // Safe fallback if GeoJSON renderer unavailable in minimal DOM
     }
@@ -208,7 +90,7 @@ export const MaritimeMap: React.FC<MaritimeMapProps> = ({
       mapInstanceRef.current = null;
       routeLayerRef.current = null;
     };
-  }, []);
+  }, [mapVisible]);
 
   // Re-render route polylines, markers, and fitBounds whenever candidates or selectedRoute changes
   useEffect(() => {
@@ -226,54 +108,24 @@ export const MaritimeMap: React.FC<MaritimeMapProps> = ({
 
     const latLngPoints: L.LatLngExpression[] = [];
 
-    // Draw non-selected candidates faintly for comparison context when endpoints are verified
-    candidates.forEach((cand) => {
-      if (cand.route_id === activeCandidate.route_id) return;
-      const o = cand.origin_coords || VERIFIED_PORT_COORDINATES[cand.origin];
-      const d = cand.destination_coords || VERIFIED_PORT_COORDINATES[cand.destination];
-      if (!o || !d) return;
-      const line = L.polyline([o, d], {
-        color: '#8EA2B2',
-        weight: 1.5,
-        opacity: 0.45,
-        dashArray: '4, 6',
-      });
-      line.on('click', () => onSelectRoute(cand));
-      line.bindTooltip(`${cand.route_id} (${cand.route_type} • ${cand.transit_days}d • $${cand.base_freight_usd})`, {
-        sticky: true,
-      });
-      line.addTo(layerGroup);
-    });
-
-    // Build selected route sequence polyline
-    const verifiedSeqStops = resolvedStops.filter((s) => s.latitude != null && s.longitude != null);
-    verifiedSeqStops.forEach((s) => {
-      latLngPoints.push([s.latitude as number, s.longitude as number]);
-    });
-
-    const isVerifiedCompletePath =
-      activeCandidate.transshipments === 0 || activeCandidate.has_verified_intermediate_stops === true;
-
-    if (latLngPoints.length >= 2) {
-      const mainLine = L.polyline(latLngPoints, {
-        color: '#243746',
-        weight: 3.5,
-        opacity: 0.95,
-        dashArray: isVerifiedCompletePath ? undefined : '8, 6',
-      }).addTo(layerGroup);
-
-      mainLine.bindTooltip(
-        `${activeCandidate.route_id}: ${activeCandidate.origin} → ${activeCandidate.destination} (${activeCandidate.distance_nm.toLocaleString()} NM • ${activeCandidate.transit_days}d)`,
-        { sticky: true }
-      );
+    const verifiedSeqStops = resolvedStops.filter(verifiedStop);
+    const verified = verifiedSailingGeometry(activeCandidate);
+    const estimate = estimatedSailingGeometry(activeCandidate);
+    const schematic = schematicConnection(activeCandidate);
+    const geometry = verified || estimate || schematic;
+    const displayGeometry = geometry ? unwrapTrack(geometry) : null;
+    if (displayGeometry) {
+        L.polyline(displayGeometry, { color: '#19769A', weight: 3.5, opacity: 0.9,
+        dashArray: verified ? undefined : '8 9', lineCap: 'round', lineJoin: 'round' }).addTo(layerGroup);
+      latLngPoints.push(...displayGeometry);
     }
 
     // Add distinct markers for Origin, Verified Intermediate Stops, and Destination
     verifiedSeqStops.forEach((stop) => {
       const isOrigin = stop.port_role === 'ORIGIN';
       const isDest = stop.port_role === 'DESTINATION';
-      const fillColor = isOrigin ? '#B18A58' : isDest ? '#527C78' : '#243746';
-      const roleLabel = isOrigin ? 'ORIGIN' : isDest ? 'DEST' : `STOP ${stop.sequence_order}`;
+      const fillColor = isOrigin ? '#21845B' : isDest ? '#C74444' : stop.port_role === 'TRANSSHIPMENT' ? '#B77916' : '#243746';
+      const roleLabel = stop.port_role.replace(/_/g, ' ');
 
       const icon = L.divIcon({
         className: 'fq-port-marker',
@@ -284,15 +136,21 @@ export const MaritimeMap: React.FC<MaritimeMapProps> = ({
         iconSize: [0, 0],
       });
 
-      const marker = L.marker([stop.latitude as number, stop.longitude as number], { icon }).addTo(layerGroup);
+      const anchor = displayGeometry ? (stop.port_role === 'ORIGIN' ? displayGeometry[0][1]
+        : stop.port_role === 'DESTINATION' ? displayGeometry[displayGeometry.length - 1][1]
+          : displayGeometry[Math.floor(displayGeometry.length / 2)][1]) : stop.longitude as number;
+      const point: L.LatLngTuple = [stop.latitude as number, alignLongitude(stop.longitude as number, anchor)];
+      latLngPoints.push(point);
+      const marker = L.marker(point, { icon }).addTo(layerGroup);
       marker.bindTooltip(
         `${stop.sequence_order}. ${stop.port_name} (${roleLabel}) • ${(stop.latitude as number).toFixed(2)}°, ${(stop.longitude as number).toFixed(2)}°`
       );
       marker.on('click', () => setActiveStop(stop));
     });
 
-    if (latLngPoints.length >= 2) {
+    if (verifiedSeqStops.length >= 1) {
       const bounds = L.latLngBounds(latLngPoints);
+      latLngPoints.forEach(point => bounds.extend(point));
       boundsRef.current = bounds;
       try {
         map.fitBounds(bounds, { padding: [55, 55], maxZoom: 6 });
@@ -300,7 +158,7 @@ export const MaritimeMap: React.FC<MaritimeMapProps> = ({
         // Ignore fitBounds geometry error in zero-sized JSDOM containers
       }
     }
-  }, [activeCandidate, candidates, coordsMissing, error, loading, onSelectRoute, resolvedStops]);
+  }, [activeCandidate, coordsMissing, error, loading, mapVisible, resolvedStops]);
 
   const handleFitRoute = () => {
     if (mapInstanceRef.current && boundsRef.current) {
@@ -317,7 +175,7 @@ export const MaritimeMap: React.FC<MaritimeMapProps> = ({
     );
   }
 
-  if (error || !activeCandidate || coordsMissing) {
+  if (error || !activeCandidate) {
     return (
       <div className="bg-white rounded-xl border border-stonegrey-300 p-6 font-mono text-xs text-harbor-700">
         <div className="flex items-start space-x-3 text-rose-800 bg-rose-50 border border-rose-200 p-4 rounded-lg">
@@ -336,12 +194,18 @@ export const MaritimeMap: React.FC<MaritimeMapProps> = ({
     );
   }
 
-  const totalRate = activeCandidate.estimated_total_usd || activeCandidate.base_freight_usd * containerQuantity;
+  void containerQuantity;
+  const verified = verifiedSailingGeometry(activeCandidate);
+  const estimated = estimatedSailingGeometry(activeCandidate);
+  const schematic = schematicConnection(activeCandidate);
+  const transferText = transferLabel(activeCandidate.transshipments);
+  const geometryLabel = verified ? 'Verified Route' : estimated ? 'Estimated Route' : schematic ? 'Estimated schematic connection' : 'Geography unavailable';
+  const transferDetails = resolvedStops.some(stop => stop.port_role === 'TRANSSHIPMENT' && verifiedStop(stop));
 
   return (
     <div className="bg-white rounded-xl border border-stonegrey-300 shadow-sm overflow-hidden font-sans">
       {/* Header & Legend */}
-      <div className="px-5 py-3.5 bg-harbor-900 text-white border-b border-harbor-800 flex flex-wrap items-center justify-between gap-3">
+      <div className="px-5 py-4 bg-harbor-900 text-white border-b border-harbor-800 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center space-x-2.5">
           <div className="p-1.5 rounded-lg bg-harbor-800 border border-brass-500/40 text-brass-400">
             <Navigation className="w-4 h-4" />
@@ -361,15 +225,18 @@ export const MaritimeMap: React.FC<MaritimeMapProps> = ({
 
         <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-harbor-200">
           <span className="inline-flex items-center space-x-1.5">
-            <span className="w-3 h-3 rounded-full bg-[#B18A58] border border-white inline-block" />
+            <span className="w-3 h-3 rounded-full bg-[#21845B] border border-white inline-block" />
             <span>Origin</span>
           </span>
           <span className="inline-flex items-center space-x-1.5">
             <span className="w-3 h-3 rounded-full bg-[#243746] border border-white inline-block" />
-            <span>Verified Stop</span>
+            <span>Intermediate port</span>
           </span>
+          <span className="inline-flex items-center space-x-1.5"><span className="w-3 h-3 rounded-full bg-[#B77916] border border-white inline-block" /><span>Confirmed transshipment</span></span>
+          <span className="rounded border border-harbor-600 px-2 py-1">{transferText}</span>
+          {(estimated || schematic) && <span className="inline-flex items-center gap-1.5"><span className="w-6 border-t-2 border-dashed border-sky-300" /> Estimate</span>}
           <span className="inline-flex items-center space-x-1.5">
-            <span className="w-3 h-3 rounded-full bg-[#527C78] border border-white inline-block" />
+            <span className="w-3 h-3 rounded-full bg-[#C74444] border border-white inline-block" />
             <span>Destination</span>
           </span>
           <Button size="sm" variant="secondary" onClick={handleFitRoute}>
@@ -378,18 +245,24 @@ export const MaritimeMap: React.FC<MaritimeMapProps> = ({
           </Button>
         </div>
       </div>
+      <div role="status" className="border-b border-stonegrey-200 bg-paper-50 px-5 py-3 text-xs text-harbor-700">
+        <span className="mr-2 inline-block rounded bg-sky-100 px-2 py-1 font-bold text-sky-900">{geometryLabel}</span>
+        {verified ? 'Sourced sailing track.' : estimated ? 'Dashed sea-network estimate. Port markers use published reference locations. Actual vessel routing is unavailable.' : schematic ? 'Dashed schematic only. This connection may cross land.' : 'No supported route geometry is available.'}
+        {activeCandidate.transshipments > 0 && !transferDetails && <span className="ml-2 font-semibold">Transfer port details unavailable</span>}
+      </div>
 
       {/* Geographic Leaflet Canvas */}
-      <div className="relative w-full h-[380px] sm:h-[420px]" style={{ backgroundColor: '#DCE7EE' }}>
+      {coordsMissing ? <div className="bg-sky-50 p-8 text-sm text-harbor-700">Geographic reference unavailable for one or both ports. No corridor has been drawn.</div> : <div className="relative w-full h-[380px] sm:h-[460px]" style={{ backgroundColor: '#DCE7EE' }}>
         <div
           ref={mapContainerRef}
           data-testid="maritime-leaflet-map"
           className="w-full h-full z-0"
           style={{ backgroundColor: '#DCE7EE' }}
         />
+      </div>}
 
-        {/* Selected Route Summary Overlay */}
-        <div className="absolute top-3 right-3 z-[400] bg-white/95 border border-stonegrey-300 rounded-lg p-3.5 shadow-md text-xs font-mono max-w-[260px]">
+        {/* Keep route information visible even when geography is unavailable. */}
+        <div className="m-4 bg-white border border-stonegrey-300 rounded-lg p-4 text-xs font-mono">
           <div className="flex items-center justify-between border-b border-stonegrey-200 pb-1.5 mb-2">
             <span className="font-bold text-harbor-900 flex items-center space-x-1">
               <Anchor className="w-3.5 h-3.5 text-brass-600" />
@@ -399,7 +272,7 @@ export const MaritimeMap: React.FC<MaritimeMapProps> = ({
               {activeCandidate.route_type}
             </span>
           </div>
-          <div className="grid grid-cols-2 gap-2 text-[11px] text-harbor-700">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 text-[11px] text-harbor-700">
             <div>
               <div className="text-harbor-500 text-[10px]">Distance</div>
               <div className="font-bold text-harbor-900">{activeCandidate.distance_nm.toLocaleString()} NM</div>
@@ -410,24 +283,32 @@ export const MaritimeMap: React.FC<MaritimeMapProps> = ({
             </div>
             <div>
               <div className="text-harbor-500 text-[10px]">Transshipments</div>
-              <div className="font-bold text-harbor-900">{activeCandidate.transshipments} Stop(s)</div>
+              <div className="font-bold text-harbor-900">{transferText}</div>
             </div>
-            <div>
-              <div className="text-harbor-500 text-[10px]">Dataset Freight</div>
-              <div className="font-bold text-seagreen-700">${totalRate.toLocaleString()}</div>
-            </div>
+            <div><div className="text-harbor-500 text-[10px]">Geographic data</div><div className="font-bold">{coordsMissing ? 'Unavailable' : 'Port references'}</div></div>
+            <div><div className="text-harbor-500 text-[10px]">Geometry</div><div className="font-bold">{verified ? 'Sourced' : estimated ? 'Estimated' : schematic ? 'Schematic' : 'Unavailable'}</div></div>
+          </div>
+          {(activeCandidate.estimated_geometry_source || activeCandidate.geometry_source) && <p className="mt-3 text-[11px] text-harbor-600">
+            Geometry source: {activeCandidate.geometry_source || activeCandidate.estimated_geometry_source}
+          </p>}
+          <div className="mt-3 grid gap-2 text-[11px] text-harbor-600 sm:grid-cols-2">
+            <div>Origin · {activeCandidate.origin}: {activeCandidate.origin_coordinate_source || 'Coordinate source unavailable'} · {activeCandidate.origin_coordinate_status || 'Status not recorded'}</div>
+            <div>Destination · {activeCandidate.destination}: {activeCandidate.destination_coordinate_source || 'Coordinate source unavailable'} · {activeCandidate.destination_coordinate_status || 'Status not recorded'}</div>
           </div>
           {activeStop && (
             <div className="mt-2.5 pt-2 border-t border-stonegrey-200 text-[10px] text-harbor-800">
               <div className="font-bold">Stop #{activeStop.sequence_order}: {activeStop.port_name}</div>
               <div>Role: {activeStop.port_role}</div>
+              <div>Source: {activeStop.source}</div>
+              {activeStop.details && Object.entries(activeStop.details).filter(([, value]) => typeof value === 'string' || typeof value === 'number').map(([key, value]) => (
+                <div key={key}>{key.replace(/_/g, ' ')}: {String(value)}</div>
+              ))}
               <div>
                 Coords: {activeStop.latitude?.toFixed(2)}°, {activeStop.longitude?.toFixed(2)}°
               </div>
             </div>
           )}
         </div>
-      </div>
 
       {/* Stop Sequence Strip & Honest Geometry Integrity Banner */}
       <div className="px-5 py-3 bg-paper-50 border-t border-stonegrey-200 space-y-2 text-xs font-mono">
@@ -447,9 +328,9 @@ export const MaritimeMap: React.FC<MaritimeMapProps> = ({
                   {stop.sequence_order}. {stop.port_name} ({stop.port_role})
                 </span>
               </button>
-              {idx === 0 && activeCandidate.transshipments > 0 && !activeCandidate.has_verified_intermediate_stops && (
+              {idx === 0 && activeCandidate.transshipments > 0 && !transferDetails && (
                 <span className="px-2 py-0.5 rounded bg-amber-50 border border-amber-300 text-amber-800 text-[11px]">
-                  + {activeCandidate.transshipments} Unverified Transshipment Stop(s) &rarr;
+                  Transfer location not identified
                 </span>
               )}
               {idx < resolvedStops.length - 1 &&
@@ -467,7 +348,7 @@ export const MaritimeMap: React.FC<MaritimeMapProps> = ({
               {activeCandidate.geometry_notice ||
                 (activeCandidate.transshipments > 0 && !activeCandidate.has_verified_intermediate_stops
                   ? `Schedule declares ${activeCandidate.transshipments} transshipment stop(s); exact intermediate hub coordinates are unverified in active CSV and not fabricated.`
-                  : 'All displayed port coordinates are verified against the active maritime port catalog.')}
+                  : 'Port markers use their recorded location references.')}
             </span>
           </div>
           <div className="text-harbor-400">Zoom / Pan enabled &bull; Natural Earth Coastlines</div>

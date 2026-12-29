@@ -306,6 +306,7 @@ export const AdminDashboard: React.FC = () => {
                   <CartesianGrid strokeDasharray="3 3" stroke="#EAE8E3" />
                   <XAxis
                     dataKey="status"
+                    tickFormatter={(value: string) => value.replace('_', ' ')}
                     interval={0}
                     tick={{ fontSize: 10, fill: '#243746', fontFamily: 'JetBrains Mono' }}
                     tickMargin={10}

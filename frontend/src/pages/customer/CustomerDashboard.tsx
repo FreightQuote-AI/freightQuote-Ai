@@ -15,10 +15,8 @@ import {
   ArrowRight,
   Ship,
   Anchor,
-  Clock,
-  CheckCircle2,
-  Navigation,
 } from 'lucide-react';
+import { FirstLoginWelcome } from './FirstLoginWelcome';
 
 function MetricCounter({ value }: { value: number }) {
   const count = useCountUp(value, 600);
@@ -30,6 +28,13 @@ export const CustomerDashboard: React.FC = () => {
   const [dashboardData, setDashboardData] = useState<{
     total_shipments: number;
     total_quotes: number;
+    active_shipments: number;
+    accepted_quotations: number;
+    rejected_quotations: number;
+    pending_customs_submissions: number;
+    documents_requiring_correction: number;
+    weather_alerts: number;
+    unread_notifications: number;
     recent_shipments: ShipmentRequest[];
   } | null>(null);
   const [loading, setLoading] = useState(true);
@@ -64,7 +69,7 @@ export const CustomerDashboard: React.FC = () => {
             Welcome back, {user?.full_name}
           </h1>
           <p className="text-sm text-harbor-200 mt-1.5 leading-relaxed">
-            {user?.company_name || 'Autonomous Maritime Brokerage'} &bull; Query global container corridors, evaluate trade-offs between ocean freight and transit days, and download official broker quotations.
+            {user?.company_name || 'FreightQuote AI'} &bull; Review available dataset routes, compare route trade-offs, and manage customer quotations.
           </p>
         </div>
 
@@ -124,10 +129,10 @@ export const CustomerDashboard: React.FC = () => {
           <div className="flex items-center justify-between">
             <div>
               <div className="text-[11px] font-bold text-harbor-500 uppercase tracking-wider font-mono">
-                Carrier Lanes
+                Active Shipments
               </div>
-              <div className="text-2xl font-black text-harbor-900 mt-1 font-sans">60+ Global</div>
-              <div className="text-[10px] text-harbor-400 font-mono mt-0.5">Verified Schedules</div>
+              <div className="text-2xl font-black text-harbor-900 mt-1 font-sans">{loading ? '...' : <MetricCounter value={dashboardData?.active_shipments || 0} />}</div>
+              <div className="text-[10px] text-harbor-400 font-mono mt-0.5">Open shipment records</div>
             </div>
             <div className="p-3 bg-paper-100 text-harbor-800 rounded-xl border border-stonegrey-200">
               <Compass className="w-5 h-5 text-seagreen-600" />
@@ -143,7 +148,7 @@ export const CustomerDashboard: React.FC = () => {
               </div>
               <div className="text-sm font-bold text-seagreen-700 mt-2 flex items-center space-x-1.5 font-mono">
                 <span className="w-2 h-2 rounded-full bg-seagreen-500 animate-pulse"></span>
-                <span>Active &bull; Ready</span>
+                <span>{loading ? 'Loading' : `${dashboardData?.accepted_quotations || 0} accepted quotes`}</span>
               </div>
               <div className="text-[10px] text-harbor-400 font-mono mt-0.5">Deterministic Logic</div>
             </div>
@@ -183,7 +188,7 @@ export const CustomerDashboard: React.FC = () => {
             </span>
             <div>
               <div className="font-bold text-harbor-900">Broker Quotation</div>
-              <div className="text-[11px] text-harbor-500 mt-0.5">Official 30-day tariff issued with PDF export</div>
+              <div className="text-[11px] text-harbor-500 mt-0.5">Quotation issued with customer PDF export</div>
             </div>
           </div>
 
@@ -253,28 +258,14 @@ export const CustomerDashboard: React.FC = () => {
         </div>
 
         <div className="space-y-4">
-          <Card title="Benchmark Corridors" subtitle="Pre-calibrated maritime trade lanes">
-            <p className="text-xs text-harbor-600 mb-4 leading-relaxed font-sans">
-              Launch instant route intelligence across verified global container corridors with pre-calculated distances and transit schedules.
-            </p>
-            <div className="space-y-2 mb-4 text-xs font-mono text-harbor-700 bg-paper-100 p-3.5 rounded-xl border border-stonegrey-300">
-              <div className="text-harbor-500 uppercase text-[10px] font-bold">Benchmark Corridors:</div>
-              <div className="flex items-center justify-between py-1 border-b border-stonegrey-200">
-                <span>Chennai &rarr; Rotterdam</span>
-                <span className="text-brass-700 font-bold">Direct / Trans</span>
-              </div>
-              <div className="flex items-center justify-between py-1 border-b border-stonegrey-200">
-                <span>Mumbai &rarr; Hamburg</span>
-                <span className="text-brass-700 font-bold">6,800 NM</span>
-              </div>
-              <div className="flex items-center justify-between py-1 border-b border-stonegrey-200">
-                <span>Shanghai &rarr; Los Angeles</span>
-                <span className="text-brass-700 font-bold">Express Transpac</span>
-              </div>
-              <div className="flex items-center justify-between py-1">
-                <span>Singapore &rarr; Dubai</span>
-                <span className="text-brass-700 font-bold">Arabian Sea</span>
-              </div>
+          <Card title="Shipment intelligence" subtitle="Live counts from your account">
+            <div className="space-y-2 text-sm text-harbor-700">
+              <div className="flex justify-between"><span>Accepted quotations</span><b>{dashboardData?.accepted_quotations || 0}</b></div>
+              <div className="flex justify-between"><span>Rejected quotations</span><b>{dashboardData?.rejected_quotations || 0}</b></div>
+              <div className="flex justify-between"><span>Customs submissions pending</span><b>{dashboardData?.pending_customs_submissions || 0}</b></div>
+              <div className="flex justify-between"><span>Documents needing correction</span><b>{dashboardData?.documents_requiring_correction || 0}</b></div>
+              <div className="flex justify-between"><span>Unread weather alerts</span><b>{dashboardData?.weather_alerts || 0}</b></div>
+              <div className="flex justify-between"><span>Unread notifications</span><b>{dashboardData?.unread_notifications || 0}</b></div>
             </div>
             <Link to="/customer/route-agent" className="block">
               <Button variant="brass" size="sm" className="w-full font-bold uppercase tracking-wider text-xs">
@@ -284,6 +275,7 @@ export const CustomerDashboard: React.FC = () => {
           </Card>
         </div>
       </div>
+      <FirstLoginWelcome />
     </div>
   );
 };

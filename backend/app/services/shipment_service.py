@@ -6,6 +6,7 @@ from app.models.quotation import Quotation, QuotationStatus
 from app.models.user import User, UserRole
 from app.schemas.shipment import ShipmentCreate
 from app.services.audit_service import AuditService
+from app.services.notification_service import NotificationService
 
 ALLOWED_ADMIN_SHIPMENT_TRANSITIONS: Dict[str, Set[str]] = {
     ShipmentStatus.PENDING.value: {ShipmentStatus.CANCELLED.value},
@@ -24,6 +25,7 @@ class ShipmentService:
             customer_id=customer.id,
             origin=data.origin.strip(),
             destination=data.destination.strip(),
+            origin_country=data.origin_country,
             cargo_type=data.cargo_type,
             container_type=data.container_type,
             container_quantity=data.container_quantity,
@@ -31,11 +33,22 @@ class ShipmentService:
             departure_date=data.departure_date,
             priority=data.priority,
             special_instructions=data.special_instructions.strip() if data.special_instructions else None,
+            cargo_description=data.cargo_description,
+            country_of_origin=data.country_of_origin,
+            destination_country=data.destination_country,
+            declared_hs_code=data.declared_hs_code,
             status=ShipmentStatus.PENDING.value,
         )
         db.add(shipment)
         db.commit()
         db.refresh(shipment)
+        NotificationService.create_notification(db, customer.id, "SHIPMENT", "INFO", "Shipment request created",
+            f"Shipment {shipment.id} for {shipment.origin} to {shipment.destination} was saved.", shipment.id,
+            f"shipment-created:{shipment.id}")
+        for admin_id, in db.query(User.id).filter(User.role == UserRole.ADMIN.value, User.is_active.is_(True)).all():
+            NotificationService.create_notification(db, admin_id, "SHIPMENT", "INFO", "New shipment request",
+                f"Shipment {shipment.id} was created for {shipment.origin} to {shipment.destination}.", shipment.id,
+                f"shipment-created-admin:{shipment.id}:{admin_id}")
 
         AuditService.log(
             db=db,
@@ -136,6 +149,8 @@ class ShipmentService:
             user_email=user.email,
             details={"old_status": old_status, "new_status": shipment.status, "quotation_id": accepted_quote.id},
         )
+        NotificationService.create_notification(db, shipment.customer_id, "SHIPMENT", "INFO", "Booking confirmed",
+            f"Shipment {shipment.id} is booked.", shipment.id, f"shipment-booked:{shipment.id}")
         return shipment
 
     @staticmethod

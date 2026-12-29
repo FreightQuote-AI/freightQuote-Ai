@@ -449,7 +449,7 @@ export const RouteAgentPage: React.FC = () => {
           <div className="bg-white rounded-xl border border-stonegrey-300 p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-sm">
             <div>
               <div className="text-[10px] font-mono font-bold text-harbor-400 uppercase tracking-widest">
-                VERIFIED CORRIDOR SCHEDULE
+                ACTIVE DATASET CORRIDOR
               </div>
               <div className="text-xl font-extrabold text-harbor-900 flex items-center space-x-2 mt-0.5">
                 <span>{result.origin}</span>
@@ -457,7 +457,7 @@ export const RouteAgentPage: React.FC = () => {
                 <span>{result.destination}</span>
               </div>
               <div className="text-xs text-harbor-500 mt-1 font-mono">
-                Discovered <span className="font-bold text-harbor-800">{result.total_candidates_found} verified routes</span> &bull; Ranking Strategy: {result.priority}
+                Found <span className="font-bold text-harbor-800">{result.total_candidates_found} dataset route candidates</span> &bull; Ranking Strategy: {result.priority}
               </div>
             </div>
 
@@ -469,7 +469,7 @@ export const RouteAgentPage: React.FC = () => {
                     {selectedRoute.route_id} &bull; {selectedRoute.route_type}
                   </div>
                   <div className="text-xs text-brass-700 font-bold font-mono">
-                    ${(selectedRoute.estimated_total_usd || selectedRoute.base_freight_usd * containerQuantity).toLocaleString('en-US', { minimumFractionDigits: 2 })} USD
+                    Customer price available in the generated quotation
                   </div>
                 </div>
                 <Button
@@ -493,7 +493,7 @@ export const RouteAgentPage: React.FC = () => {
                 <div className="flex items-center space-x-3">
                   <CheckCircle2 className="w-6 h-6 text-seagreen-600 flex-shrink-0" />
                   <div>
-                    <div className="font-bold text-sm">Official Commercial Quotation Issued</div>
+                    <div className="font-bold text-sm">Customer Quotation Issued</div>
                     <div className="text-xs text-seagreen-800 font-mono mt-0.5">
                       Reference: <span className="font-bold text-harbor-900">{createdQuote.quote_number}</span> &bull; Route {createdQuote.selected_route_id} &bull; Status: {createdQuote.status}
                     </div>

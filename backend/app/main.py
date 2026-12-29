@@ -2,8 +2,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
-from app.database.session import engine, check_db_connection
-from app.database.base import Base
+from app.database.session import check_db_connection
 import app.models  # Ensure all SQLAlchemy models are registered
 from app.agents.route_agent.loader import RouteDatasetLoader
 from app.agents.pricing_agent.pricing_loader import PricingDatasetLoader
@@ -12,12 +11,11 @@ from app.api.v1.api import api_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Startup: test database connection and create tables
+    # Startup verifies connectivity. Schema changes are deployed through Alembic.
     db_connected, _ = check_db_connection()
     if db_connected:
         try:
-            Base.metadata.create_all(bind=engine)
-            print("Successfully verified/created database tables.")
+            print("Database connection verified. Alembic owns schema changes.")
         except Exception as e:
             print(f"Warning: Could not create tables automatically: {e}")
     else:
@@ -61,13 +59,7 @@ app = FastAPI(
 # CORS configuration
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-        "http://localhost:3000",
-        "http://localhost:8080",
-        "*"
-    ],
+    allow_origins=settings.cors_origins_list,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

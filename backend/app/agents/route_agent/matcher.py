@@ -264,8 +264,8 @@ def match_routes(
         return pd.DataFrame()
 
     # Case-insensitive string matching on normalized columns
-    origin_matches = df["origin"].astype(str).str.strip().str.lower() == norm_origin
-    dest_matches = df["destination"].astype(str).str.strip().str.lower() == norm_dest
+    origin_matches = df["origin"].astype(str).map(lambda value: normalize_port_name(value).lower()) == norm_origin
+    dest_matches = df["destination"].astype(str).map(lambda value: normalize_port_name(value).lower()) == norm_dest
 
     matched_df = df[origin_matches & dest_matches].copy()
     return matched_df

@@ -1,7 +1,8 @@
 import os
 from pathlib import Path
 from typing import List
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic import model_validator
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
@@ -11,7 +12,7 @@ class Settings(BaseSettings):
     VERSION: str = "1.0.0"
     
     # Security & JWT
-    SECRET_KEY: str = "freightquote-ai-super-secure-jwt-secret-key-change-in-production"
+    SECRET_KEY: str = "freightquote-ai-development-only-secret-change-me"
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24  # 24 hours
     
@@ -33,6 +34,18 @@ class Settings(BaseSettings):
     EXCHANGE_RATE_API_KEY: str = ""
     EXCHANGE_RATE_CACHE_TTL_SECONDS: int = 3600
     REVERSE_GEOCODE_API_URL: str = "https://nominatim.openstreetmap.org/reverse"
+    OPEN_METEO_FORECAST_API_URL: str = "https://api.open-meteo.com/v1/forecast"
+    OPEN_METEO_MARINE_API_URL: str = "https://marine-api.open-meteo.com/v1/marine"
+    OPEN_METEO_GEOCODING_API_URL: str = "https://geocoding-api.open-meteo.com/v1/search"
+    WEATHER_API_TIMEOUT_SECONDS: float = 15.0
+    WEATHER_RISK_WIND_KMH_MODERATE: float = 30.0
+    WEATHER_RISK_WIND_KMH_HIGH: float = 45.0
+    WEATHER_RISK_WAVE_M_MODERATE: float = 2.5
+    WEATHER_RISK_WAVE_M_HIGH: float = 4.0
+    WEATHER_RISK_FRESHNESS_MINUTES: int = 180
+    DOCUMENT_STORAGE_PATH: str = str(BASE_DIR / "var" / "documents")
+    DOCUMENT_MAX_SIZE_BYTES: int = 10 * 1024 * 1024
+    QUOTATION_VALIDITY_DAYS: int | None = 30
     
     # Initial Admin Seed
     ADMIN_EMAIL: str = "admin@freightquote.ai"
@@ -52,9 +65,19 @@ class Settings(BaseSettings):
     def cors_origins_list(self) -> List[str]:
         return [origin.strip() for origin in self.CORS_ORIGINS.split(",") if origin.strip()]
 
-    class Config:
-        env_file = ".env"
-        env_file_encoding = "utf-8"
-        extra = "ignore"
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+
+    @model_validator(mode="after")
+    def validate_production_secrets(self):
+        if self.QUOTATION_VALIDITY_DAYS is not None and self.QUOTATION_VALIDITY_DAYS < 1:
+            raise ValueError("QUOTATION_VALIDITY_DAYS must be positive or unset.")
+        if self.ENVIRONMENT.lower() == "production":
+            if len(self.SECRET_KEY) < 32 or self.SECRET_KEY == "freightquote-ai-development-only-secret-change-me":
+                raise ValueError("Production requires a unique SECRET_KEY with at least 32 characters.")
+            if self.ADMIN_PASSWORD == "AdminPassword123!":
+                raise ValueError("Production must set a unique ADMIN_PASSWORD.")
+            if self.DB_PASSWORD == "root" or "postgres:root@localhost" in self.DATABASE_URL:
+                raise ValueError("Production must set non-default database credentials.")
+        return self
 
 settings = Settings()

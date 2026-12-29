@@ -23,3 +23,12 @@ def login(data: LoginRequest, db: Session = Depends(get_db)):
 @router.get("/me", response_model=UserResponse)
 def get_current_user_profile(current_user: User = Depends(get_current_user)):
     return current_user
+
+
+@router.post("/welcome-complete", response_model=UserResponse)
+def complete_customer_welcome(db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    if current_user.role == "CUSTOMER" and not current_user.welcome_completed:
+        current_user.welcome_completed = True
+        db.commit()
+        db.refresh(current_user)
+    return current_user

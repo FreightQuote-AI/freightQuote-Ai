@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import api from '../../services/api';
 import { Card } from '../../components/common/Card';
 import { Button } from '../../components/common/Button';
-import { Anchor, ArrowRight, AlertCircle, Ship } from 'lucide-react';
+import { Anchor, ArrowRight, AlertCircle } from 'lucide-react';
 
 export const NewShipmentPage: React.FC = () => {
   const navigate = useNavigate();
@@ -17,6 +17,7 @@ export const NewShipmentPage: React.FC = () => {
   const [formData, setFormData] = useState({
     origin: '',
     destination: '',
+    origin_country: '',
     cargo_type: 'General Merchandise',
     container_type: '20FT Standard',
     container_quantity: 1,
@@ -24,6 +25,10 @@ export const NewShipmentPage: React.FC = () => {
     departure_date: new Date().toISOString().split('T')[0],
     priority: 'BALANCED',
     special_instructions: '',
+    cargo_description: '',
+    country_of_origin: '',
+    destination_country: '',
+    declared_hs_code: '',
   });
 
   useEffect(() => {
@@ -67,8 +72,11 @@ export const NewShipmentPage: React.FC = () => {
       const res = await api.post('/customer/shipments', formData);
       const newShipment = res.data;
       navigate(`/customer/route-agent?shipment_id=${newShipment.id}`);
-    } catch (err: any) {
-      setError(err.response?.data?.detail || 'Failed to create shipment demand.');
+    } catch (err: unknown) {
+      const detail = typeof err === 'object' && err !== null && 'response' in err
+        ? (err as { response?: { data?: { detail?: unknown } } }).response?.data?.detail
+        : undefined;
+      setError(typeof detail === 'string' ? detail : 'Failed to create shipment demand.');
       setLoading(false);
     }
   };
@@ -227,6 +235,17 @@ export const NewShipmentPage: React.FC = () => {
               </select>
             </div>
           </div>
+
+          <section className="space-y-3 rounded-xl border border-stonegrey-300 bg-white p-4">
+            <h2 className="text-sm font-bold text-harbor-900">Customs information (you can complete this later)</h2>
+            <div className="grid gap-3 md:grid-cols-2">
+              <label className="text-xs font-semibold text-harbor-700">Cargo description<textarea name="cargo_description" rows={2} value={formData.cargo_description} onChange={handleChange} className="mt-1 w-full rounded-lg border border-stonegrey-300 px-3 py-2 text-sm" /></label>
+              <label className="text-xs font-semibold text-harbor-700">Origin port country<input name="origin_country" value={formData.origin_country} onChange={handleChange} className="mt-1 w-full rounded-lg border border-stonegrey-300 px-3 py-2 text-sm" /></label>
+              <label className="text-xs font-semibold text-harbor-700">Destination port country<input name="destination_country" value={formData.destination_country} onChange={handleChange} className="mt-1 w-full rounded-lg border border-stonegrey-300 px-3 py-2 text-sm" /></label>
+              <label className="text-xs font-semibold text-harbor-700">Country of origin for goods<input name="country_of_origin" value={formData.country_of_origin} onChange={handleChange} className="mt-1 w-full rounded-lg border border-stonegrey-300 px-3 py-2 text-sm" /></label>
+              <label className="text-xs font-semibold text-harbor-700">Declared HS Code (optional)<input name="declared_hs_code" value={formData.declared_hs_code} onChange={handleChange} className="mt-1 w-full rounded-lg border border-stonegrey-300 px-3 py-2 text-sm" /><span className="mt-1 block font-normal text-harbor-500">Leave blank if you do not know the classification. Customs Management will show any requirement.</span></label>
+            </div>
+          </section>
 
           <div>
             <label className="block text-xs font-bold text-harbor-800 uppercase tracking-wider mb-1.5 font-mono">

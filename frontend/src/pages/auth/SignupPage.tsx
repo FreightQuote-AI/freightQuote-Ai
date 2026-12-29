@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import api from '../../services/api';
-import { Compass, User, Mail, Lock, Building, Phone, Globe, AlertCircle, CheckCircle2, Ship } from 'lucide-react';
+import { Compass, User, Mail, Lock, Building, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { Button } from '../../components/common/Button';
 
 export const SignupPage: React.FC = () => {
@@ -36,9 +36,10 @@ export const SignupPage: React.FC = () => {
       setTimeout(() => {
         navigate('/login');
       }, 1800);
-    } catch (err: any) {
+    } catch (err: unknown) {
+      const error = err as { response?: { data?: { detail?: string } } };
       setError(
-        err.response?.data?.detail || 'Registration failed. Please verify credentials.'
+        error.response?.data?.detail || 'Registration failed. Please verify credentials.'
       );
     } finally {
       setLoading(false);
@@ -76,7 +77,7 @@ export const SignupPage: React.FC = () => {
             Seamless Cargo Demands & Instant Carrier Quotations
           </h1>
           <p className="mt-3 text-sm text-harbor-200 leading-relaxed">
-            Register your enterprise maritime profile to unlock instant route optimization, compare transit days with cost tradeoffs, and export verified PDF freight quotes.
+            Register your enterprise maritime profile to unlock instant route optimization, compare transit days with cost tradeoffs, and download customer quotation PDFs.
           </p>
         </div>
 

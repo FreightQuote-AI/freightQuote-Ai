@@ -1,6 +1,7 @@
 import io
 from datetime import datetime
 from typing import List, Optional, Dict, Any
+from xml.sax.saxutils import escape
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
@@ -73,6 +74,15 @@ def generate_quotation_pdf(
     selected_route_score: Optional[float] = None,
     verified_intermediate_ports: Optional[List[str]] = None,
     candidate_routes_summary: Optional[List[Dict[str, Any]]] = None,
+    route_details_available: bool = True,
+    weather_status: str = "WEATHER_ASSESSMENT_PENDING",
+    weather_snapshot: Optional[Dict[str, Any]] = None,
+    pricing_provenance: Optional[str] = None,
+    origin_country: Optional[str] = None,
+    destination_country: Optional[str] = None,
+    country_of_origin: Optional[str] = None,
+    cargo_description: Optional[str] = None,
+    shipment_snapshot_available: bool = True,
 ) -> bytes:
     """
     Generates an official, customer-safe multi-page PDF freight quotation using ReportLab.
@@ -150,7 +160,7 @@ def generate_quotation_pdf(
 
     elements = []
 
-    valid_str = valid_until.strftime("%Y-%m-%d %H:%M UTC") if valid_until else "30 Days from Issuance"
+    valid_str = valid_until.strftime("%Y-%m-%d %H:%M UTC") if valid_until else "Not configured"
     fx_ts_str = exchange_rate_timestamp.strftime("%Y-%m-%d %H:%M UTC") if exchange_rate_timestamp else created_at.strftime("%Y-%m-%d %H:%M UTC")
 
     # ======================== HEADER ========================
@@ -163,7 +173,7 @@ def generate_quotation_pdf(
             ),
             Paragraph(
                 f"<b>OFFICIAL FREIGHT QUOTATION</b><br/>"
-                f"<b>Quote Number:</b> {quotation_number}<br/>"
+                f"<b>Quote Number:</b> {escape(quotation_number)}<br/>"
                 f"<b>Issued:</b> {created_at.strftime('%Y-%m-%d %H:%M UTC')}<br/>"
                 f"<b>Status:</b> {quotation_status}<br/>"
                 f"<b>Valid Until:</b> {valid_str}",
@@ -190,25 +200,25 @@ def generate_quotation_pdf(
     specs_data = [
         [
             Paragraph("<b>Customer Name:</b>", body_style),
-            Paragraph(customer_name, body_style),
+            Paragraph(escape(customer_name or ""), body_style),
             Paragraph("<b>Origin Port:</b>", body_style),
-            Paragraph(f"<b>{origin}</b>", body_bold),
+            Paragraph(f"<b>{escape(origin or '')}</b>", body_bold),
         ],
         [
             Paragraph("<b>Company / Org:</b>", body_style),
-            Paragraph(company_name or "N/A", body_style),
+            Paragraph(escape(company_name or "N/A"), body_style),
             Paragraph("<b>Destination Port:</b>", body_style),
-            Paragraph(f"<b>{destination}</b>", body_bold),
+            Paragraph(f"<b>{escape(destination or '')}</b>", body_bold),
         ],
         [
             Paragraph("<b>Customer Email:</b>", body_style),
-            Paragraph(customer_email, body_style),
+            Paragraph(escape(customer_email or ""), body_style),
             Paragraph("<b>Cargo Type:</b>", body_style),
-            Paragraph(cargo_type, body_style),
+            Paragraph(escape(cargo_type or ""), body_style),
         ],
         [
             Paragraph("<b>Container Type:</b>", body_style),
-            Paragraph(container_type, body_style),
+            Paragraph(escape(container_type or ""), body_style),
             Paragraph("<b>Container Quantity:</b>", body_style),
             Paragraph(f"{container_quantity} Unit(s)", body_bold),
         ],
@@ -217,6 +227,18 @@ def generate_quotation_pdf(
             Paragraph(f"<b>{total_weight_kg:,.1f} kg</b>", body_bold),
             Paragraph("<b>Routing Strategy:</b>", body_style),
             Paragraph(strategy_used.upper(), body_bold),
+        ],
+        [
+            Paragraph("<b>Origin Country:</b>", body_style),
+            Paragraph(escape(origin_country or "Not recorded"), body_style),
+            Paragraph("<b>Destination Country:</b>", body_style),
+            Paragraph(escape(destination_country or "Not recorded"), body_style),
+        ],
+        [
+            Paragraph("<b>Goods Origin:</b>", body_style),
+            Paragraph(escape(country_of_origin or "Not recorded"), body_style),
+            Paragraph("<b>Cargo Description:</b>", body_style),
+            Paragraph(escape(cargo_description or "Not recorded"), body_style),
         ],
     ]
     specs_table = Table(specs_data, colWidths=[112, 153, 118, 147])
@@ -248,6 +270,8 @@ def generate_quotation_pdf(
     sec1_elements.append(Paragraph(weight_basis_text, disclaimer_style))
     sec1_elements.append(Spacer(1, 10))
     elements.append(KeepTogether(sec1_elements))
+    if not shipment_snapshot_available:
+        elements.append(Paragraph("This legacy quotation has no saved shipment detail snapshot. Shipment details shown above come from the current shipment record.", disclaimer_style))
 
     # ======================== SECTION 2 ========================
     if transshipments == 0:
@@ -276,13 +300,13 @@ def generate_quotation_pdf(
         ],
         [
             Paragraph("<b>Nautical Distance:</b>", body_style),
-            Paragraph(f"{distance_nm:,.0f} NM", body_style),
+            Paragraph(f"{distance_nm:,.0f} NM" if route_details_available else "Unavailable (historical details not saved)", body_style),
             Paragraph("<b>Estimated Transit:</b>", body_style),
-            Paragraph(f"{transit_days:.1f} Days", body_bold),
+            Paragraph(f"{transit_days:.1f} Days" if route_details_available else "Unavailable", body_bold),
         ],
         [
             Paragraph("<b>Transshipments:</b>", body_style),
-            Paragraph(f"{transshipments} stop(s)", body_style),
+            Paragraph(f"{transshipments} stop(s)" if route_details_available else "Unavailable", body_style),
             Paragraph("<b>Intermediate Ports:</b>", body_style),
             Paragraph(interm_label, body_style),
         ],
@@ -302,7 +326,34 @@ def generate_quotation_pdf(
     )
     sec2_elements.append(route_table)
     sec2_elements.append(Spacer(1, 10))
+    if not route_details_available:
+        sec2_elements.append(Paragraph("Historical route details were not saved with this quotation. No current route data has been substituted.", disclaimer_style))
     elements.append(KeepTogether(sec2_elements))
+    provenance = ("Verified tariff dataset entry" if pricing_provenance == "VERIFIED_TARIFF" else
+        "Reference estimate from the configured pricing dataset; not a live carrier quotation" if pricing_provenance == "REFERENCE_ESTIMATE" else
+        "Pricing provenance was not recorded for this historical quotation")
+    elements.append(Paragraph(f"Pricing provenance: {provenance}", disclaimer_style))
+
+    # Weather values are immutable quote-time evidence, never refreshed while
+    # rendering a historical PDF.
+    weather_lines = [f"Assessment status: {weather_status.replace('_', ' ').title()}"]
+    if weather_snapshot:
+        weather_lines.extend([
+            f"Source: {weather_snapshot.get('source') or 'Not recorded'}",
+            f"Assessed at: {weather_snapshot.get('assessed_at') or 'Not recorded'}",
+            f"Risk level: {weather_snapshot.get('risk_level') or 'Unavailable'}",
+            f"Forecast period: {weather_snapshot.get('forecast_period') or 'Not recorded'}",
+        ])
+        reasons = weather_snapshot.get("risk_reasons") or []
+        if reasons:
+            weather_lines.append("Reasons: " + "; ".join(str(reason) for reason in reasons))
+    else:
+        weather_lines.append("No valid weather snapshot was available when the quotation was created.")
+    elements.extend([
+        Paragraph("WEATHER SCREENING SNAPSHOT", h2_style),
+        Paragraph("<br/>".join(weather_lines), disclaimer_style),
+        Spacer(1, 8),
+    ])
 
     # ======================== SECTION 3 ========================
     final_converted = converted_amount if converted_amount is not None else estimated_total_usd

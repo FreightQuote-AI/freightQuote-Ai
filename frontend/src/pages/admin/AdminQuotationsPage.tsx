@@ -4,6 +4,7 @@ import { Card } from '../../components/common/Card';
 import { Button } from '../../components/common/Button';
 import { Badge } from '../../components/common/Badge';
 import { AdminQuotationBreakdown } from '../../types';
+import { SharedMaritimeRouteMap } from '../../components/route_agent/SharedMaritimeRouteMap';
 import { Download, Anchor, Eye, X, Lock } from 'lucide-react';
 
 export const AdminQuotationsPage: React.FC = () => {
@@ -175,6 +176,12 @@ export const AdminQuotationsPage: React.FC = () => {
               </div>
             </div>
           </div>
+          <section className="mt-4 rounded-lg border border-stonegrey-200 bg-paper-50 p-3 text-sm">
+            <h3 className="font-semibold text-harbor-900">Quote-time weather snapshot</h3>
+            <p className="mt-1">{(selectedBreakdown.weather_status || 'WEATHER_ASSESSMENT_PENDING').replace(/_/g, ' ')}</p>
+            {selectedBreakdown.weather_snapshot ? <p className="mt-1 text-xs text-harbor-600">Source: {String(selectedBreakdown.weather_snapshot.source || 'Not recorded')} · assessed {String(selectedBreakdown.weather_snapshot.assessed_at || 'Not recorded')} · risk {String(selectedBreakdown.weather_snapshot.risk_level || 'Unavailable')}</p> : <p className="mt-1 text-xs text-harbor-600">No weather snapshot was available at quote creation.</p>}
+          </section>
+          <SharedMaritimeRouteMap snapshot={selectedBreakdown.route_snapshot} initiallyOpen />
           {selectedBreakdown.pricing_explanation && (
             <div className="mt-4 p-3 bg-paper-100 border border-stonegrey-200 rounded-lg text-xs font-mono text-harbor-700">
               {selectedBreakdown.pricing_explanation}
@@ -215,6 +222,7 @@ export const AdminQuotationsPage: React.FC = () => {
                     </td>
                     <td className="py-3 px-3 font-mono">
                       <span className="font-semibold">{q.selected_route_id}</span> ({q.container_quantity} TEU)
+                      <SharedMaritimeRouteMap snapshot={q.route_snapshot} />
                     </td>
                     <td className="py-3 px-3 text-right font-mono">
                       {q.operating_cost_usd !== null && q.operating_cost_usd !== undefined

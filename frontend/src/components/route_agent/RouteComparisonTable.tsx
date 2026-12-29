@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { RouteCandidate } from '../../types';
 import { Badge } from '../common/Badge';
 import { Button } from '../common/Button';
-import { Check, ArrowUpDown, ChevronUp, ChevronDown } from 'lucide-react';
+import { Check, ArrowUpDown } from 'lucide-react';
 
 interface RouteComparisonTableProps {
   candidates: RouteCandidate[];
@@ -11,13 +11,12 @@ interface RouteComparisonTableProps {
   containerQuantity?: number;
 }
 
-type SortField = 'route_id' | 'base_freight_usd' | 'transit_days' | 'distance_nm' | 'balanced_score';
+type SortField = 'route_id' | 'cost_score' | 'transit_days' | 'distance_nm' | 'balanced_score';
 
 export const RouteComparisonTable: React.FC<RouteComparisonTableProps> = ({
   candidates,
   selectedRouteId,
   onSelectRoute,
-  containerQuantity = 1,
 }) => {
   const [sortField, setSortField] = useState<SortField>('balanced_score');
   const [sortAsc, setSortAsc] = useState<boolean>(false);
@@ -31,13 +30,13 @@ export const RouteComparisonTable: React.FC<RouteComparisonTableProps> = ({
       setSortAsc(!sortAsc);
     } else {
       setSortField(field);
-      setSortAsc(field === 'base_freight_usd' || field === 'transit_days');
+      setSortAsc(field === 'transit_days');
     }
   };
 
   const sortedCandidates = [...candidates].sort((a, b) => {
-    let aVal = a[sortField] || a.score || 0;
-    let bVal = b[sortField] || b.score || 0;
+    const aVal = a[sortField] ?? 0;
+    const bVal = b[sortField] ?? 0;
 
     if (sortField === 'route_id') {
       return sortAsc
@@ -65,14 +64,13 @@ export const RouteComparisonTable: React.FC<RouteComparisonTableProps> = ({
             <th className="py-3 px-4 text-left">Service Type</th>
             <th
               className="py-3 px-4 text-right cursor-pointer hover:text-harbor-900 select-none"
-              onClick={() => handleSort('base_freight_usd')}
+              onClick={() => handleSort('cost_score')}
             >
               <div className="flex items-center justify-end space-x-1">
-                <span>Base Ocean Freight</span>
+                <span>Cost Score</span>
                 <ArrowUpDown className="w-3 h-3 text-harbor-400" />
               </div>
             </th>
-            <th className="py-3 px-4 text-right">Total Est. (USD)</th>
             <th
               className="py-3 px-4 text-right cursor-pointer hover:text-harbor-900 select-none"
               onClick={() => handleSort('transit_days')}
@@ -108,7 +106,6 @@ export const RouteComparisonTable: React.FC<RouteComparisonTableProps> = ({
         <tbody className="divide-y divide-stonegrey-100 font-medium text-harbor-800">
           {sortedCandidates.map((c) => {
             const isSelected = selectedRouteId === c.route_id;
-            const total = c.estimated_total_usd || (c.base_freight_usd * containerQuantity);
 
             return (
               <tr
@@ -125,9 +122,8 @@ export const RouteComparisonTable: React.FC<RouteComparisonTableProps> = ({
                   </span>
                 </td>
                 <td className="py-3.5 px-4 font-mono text-harbor-700">{c.route_type}</td>
-                <td className="py-3.5 px-4 text-right font-mono">${c.base_freight_usd.toLocaleString()}</td>
                 <td className="py-3.5 px-4 text-right font-mono font-bold text-harbor-950">
-                  ${total.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+                  {c.cost_score.toFixed(1)} / 100
                 </td>
                 <td className="py-3.5 px-4 text-right font-mono">{c.transit_days} d</td>
                 <td className="py-3.5 px-4 text-right font-mono">{c.distance_nm.toLocaleString()} NM</td>

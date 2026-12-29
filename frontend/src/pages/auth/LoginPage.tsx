@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../services/api';
-import { Compass, Lock, Mail, AlertCircle, Shield, Ship, Anchor, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { Compass, Lock, Mail, AlertCircle, Shield, Ship, Anchor } from 'lucide-react';
 import { Button } from '../../components/common/Button';
 
 export const LoginPage: React.FC = () => {
@@ -22,18 +22,19 @@ export const LoginPage: React.FC = () => {
 
     try {
       const res = await api.post('/auth/login', { email: authEmail, password: authPass });
-      login(res.data);
+      await login(res.data);
       if (res.data.role === 'ADMIN') {
         navigate('/admin/dashboard');
       } else {
         navigate('/customer/dashboard');
       }
-    } catch (err: any) {
-      if (err.response?.status === 401) {
+    } catch (err: unknown) {
+      const error = err as { response?: { status?: number } };
+      if (error.response?.status === 401) {
         setError('Incorrect email or password');
-      } else if (err.response?.status === 403) {
+      } else if (error.response?.status === 403) {
         setError('This account is inactive or not authorized to sign in');
-      } else if (!err.response) {
+      } else if (!error.response) {
         setError('Could not connect to the brokerage service. Check connection and retry.');
       } else {
         setError('The service is temporarily unavailable. Please try again later.');
@@ -106,7 +107,7 @@ export const LoginPage: React.FC = () => {
             Deterministic Route Intelligence & Carrier Quotation Engine
           </h1>
           <p className="mt-4 text-sm text-harbor-200 leading-relaxed">
-            Direct access to verified international maritime schedules. Mathematical multi-factor trade-offs across cost, transit speed, and transshipment handling.
+            Review route options from the active maritime dataset, compare cost and transit trade-offs, and manage your freight quotations.
           </p>
 
           {/* Coordinate Readout Badge */}
@@ -126,9 +127,9 @@ export const LoginPage: React.FC = () => {
         <div className="relative z-10 flex items-center justify-between text-xs font-mono text-harbor-400 border-t border-harbor-800 pt-4">
           <div className="flex items-center space-x-2">
             <span className="w-2 h-2 rounded-full bg-seagreen-400 animate-pulse"></span>
-            <span>All Global Shipping Lanes Verified</span>
+            <span>Route coverage depends on active dataset</span>
           </div>
-          <div>ISO 9001 / BIMCO Compliant</div>
+          <div>Customer shipment workspace</div>
         </div>
       </div>
 

@@ -42,7 +42,7 @@ describe('separate operational pipeline dashboards', () => {
     expect(screen.getAllByText('QUOTED').length).toBeGreaterThan(0);
     expect(screen.getByText('GENERATED')).toBeInTheDocument();
     expect(screen.getByText('ACCEPTED')).toBeInTheDocument();
-    const datasets = screen.getAllByTestId('chart-data').map((node) => node.textContent);
+    const datasets = (await screen.findAllByTestId('chart-data')).map((node) => node.textContent);
     expect(datasets[0]).toContain('"status":"PENDING","count":1');
     expect(datasets[0]).toContain('"status":"QUOTED","count":2');
     expect(datasets[1]).toContain('"status":"GENERATED","count":1');
@@ -71,7 +71,7 @@ describe('maritime route data quality', () => {
     } satisfies RouteCandidate;
 
     render(<MaritimeMap originPort="Unknown Port" destinationPort="Other Unknown Port" candidates={[candidate]} onSelectRoute={vi.fn()} />);
-    expect(screen.getByText('Cartography Data Unavailable')).toBeInTheDocument();
-    expect(screen.getByText(/Verified geographic coordinates unavailable/)).toBeInTheDocument();
+    expect(screen.getByText('Geography unavailable')).toBeInTheDocument();
+    expect(screen.getByText(/Geographic reference unavailable for one or both ports/)).toBeInTheDocument();
   });
 });

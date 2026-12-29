@@ -16,7 +16,9 @@ class AuditService:
         details: Optional[Dict[str, Any]] = None,
         ip_address: Optional[str] = None,
     ) -> AuditLog:
-        details_str = json.dumps(details) if details else None
+        # Audit details may include UTC timestamps and Decimal values from API
+        # snapshots. Stringify those values instead of failing the audited action.
+        details_str = json.dumps(details, default=str) if details else None
         audit_entry = AuditLog(
             user_id=user_id,
             user_email=user_email,
