@@ -26,26 +26,6 @@ The platform connects commercial cargo shippers with deterministic multi-criteri
 - Node.js 18+ & npm
 - PostgreSQL 14+ running locally on port 5432
 
-### 2. Environment Configuration
-Ensure `.env` exists in the project root (copied from `.env.example`):
-```env
-PROJECT_NAME="FreightQuote AI"
-ENVIRONMENT="development"
-DEBUG=True
-
-DATABASE_URL="postgresql://postgres:root@localhost:5432/freightquote_ai"
-
-JWT_SECRET_KEY="freightquote-ai-super-secret-jwt-signing-key-change-in-prod"
-JWT_ALGORITHM="HS256"
-ACCESS_TOKEN_EXPIRE_MINUTES=1440
-
-DATASET_PATH="app/datasets/route.csv"
-
-WEIGHT_COST=0.40
-WEIGHT_TRANSIT=0.35
-WEIGHT_DISTANCE=0.15
-WEIGHT_TRANSSHIPMENTS=0.10
-```
 
 ### 3. Database Initialization & Seeding
 Run the database migration and seed script to create all relational tables and initial accounts:
